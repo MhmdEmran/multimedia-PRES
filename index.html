@@ -74,7 +74,7 @@
     }
 
     .header-inner {
-      max-width: 1320px;
+      max-width: 1420px;
       margin: 0 auto;
       padding: 11px 18px;
       display: flex;
@@ -122,12 +122,12 @@
     }
 
     .part-tab {
-      padding: 7px 12px;
+      padding: 7px 10.5px;
       border-radius: 10px;
       border: 1px solid var(--border-light);
       background-color: #FFFFFF;
       color: var(--text-muted);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
@@ -1295,7 +1295,8 @@
       <nav class="part-tabs" aria-label="Course Parts">
         <button type="button" class="part-tab active" id="tab-part-0" onclick="selectPart(0)">Part 1: Foundations &amp; Text (Ch 1–2)</button>
         <button type="button" class="part-tab" id="tab-part-1" onclick="selectPart(1)">Part 2: Graphics &amp; Audio (Ch 3–4)</button>
-        <button type="button" class="part-tab" id="tab-part-2" onclick="selectPart(2)">Part 3: Animation &amp; Video (Ch 5–6)</button>
+        <button type="button" class="part-tab" id="tab-part-2" onclick="selectPart(2)">Part 3: Animation (Ch 5)</button>
+        <button type="button" class="part-tab" id="tab-part-3" onclick="selectPart(3)">Part 4: Video (Ch 6)</button>
       </nav>
 
       <div class="header-status">
@@ -1308,7 +1309,7 @@
       </div>
     </div>
     <div class="progress-track" aria-hidden="true">
-      <div class="progress-fill" id="progress-fill" style="width: 6.67%;"></div>
+      <div class="progress-fill" id="progress-fill" style="width: 5.56%;"></div>
     </div>
   </header>
 
@@ -1325,8 +1326,9 @@
           <button type="button" class="mini-part-btn active" id="mp-0" onclick="selectPart(0)">P1</button>
           <button type="button" class="mini-part-btn" id="mp-1" onclick="selectPart(1)">P2</button>
           <button type="button" class="mini-part-btn" id="mp-2" onclick="selectPart(2)">P3</button>
+          <button type="button" class="mini-part-btn" id="mp-3" onclick="selectPart(3)">P4</button>
         </div>
-        <span class="slide-counter" id="pres-global-counter">1 / 15 • 1.1</span>
+        <span class="slide-counter" id="pres-global-counter">1 / 18 • 1.1</span>
       </div>
 
       <div class="pres-group">
@@ -1337,7 +1339,7 @@
       </div>
     </div>
     <div class="progress-track" aria-hidden="true">
-      <div class="progress-fill" id="pres-progress-fill" style="width: 6.67%;"></div>
+      <div class="progress-fill" id="pres-progress-fill" style="width: 5.56%;"></div>
     </div>
   </header>
 
@@ -1510,7 +1512,7 @@
       : (initialModeParam === 'presenter' ? 'presenter' : 'standard');
 
     var currentPart = parseInt(urlParams.get('part'), 10);
-    if (isNaN(currentPart) || currentPart < 0 || currentPart > 2) currentPart = 0;
+    if (isNaN(currentPart) || currentPart < 0 || currentPart > 3) currentPart = 0;
 
     var currentSlide = parseInt(urlParams.get('slide'), 10);
     if (isNaN(currentSlide) || currentSlide < 0 || currentSlide > 4) currentSlide = 0;
@@ -1553,7 +1555,8 @@
     var partPalettes = [
       { accent: '#4F46E5', soft: '#EEF2FF', border: '#C7D2FE', text: '#3730A3' }, // Part 1: Royal Indigo
       { accent: '#0D9488', soft: '#F0FDFA', border: '#99F6E4', text: '#115E59' }, // Part 2: Teal
-      { accent: '#EA580C', soft: '#FFF7ED', border: '#FED7AA', text: '#9A3412' }  // Part 3: Coral Orange
+      { accent: '#EA580C', soft: '#FFF7ED', border: '#FED7AA', text: '#9A3412' }, // Part 3: Coral Orange (Ch 5 Animation)
+      { accent: '#7C3AED', soft: '#F5F3FF', border: '#DDD6FE', text: '#5B21B6' }  // Part 4: Royal Purple (Ch 6 Video)
     ];
 
     function applyPartTheme(partIdx) {
@@ -1595,8 +1598,10 @@
       if (currentPart === 1 && currentSlide === 4 && typeof window.getLastMidiState === 'function') state.lastMidi = window.getLastMidiState();
       if (currentPart === 2 && currentSlide === 0 && typeof window.getFpsState === 'function') state.fps = window.getFpsState();
       if (currentPart === 2 && currentSlide === 1 && typeof window.getPrincipleState === 'function') state.principle = window.getPrincipleState();
-      if (currentPart === 2 && currentSlide === 2 && typeof window.getVidLabState === 'function') state.vidLab = window.getVidLabState();
-      if (currentPart === 2 && currentSlide === 4 && typeof window.getSynState === 'function') state.syn = window.getSynState();
+      if (currentPart === 2 && currentSlide === 3 && typeof window.getAnimFmtState === 'function') state.animFmt = window.getAnimFmtState();
+      if (currentPart === 3 && currentSlide === 0 && typeof window.getVidLabState === 'function') state.vidLab = window.getVidLabState();
+      if (currentPart === 3 && currentSlide === 2 && typeof window.getVidStdState === 'function') state.vidStd = window.getVidStdState();
+      if (currentPart === 3 && currentSlide === 3 && typeof window.getSynState === 'function') state.syn = window.getSynState();
       return state;
     }
 
@@ -1614,7 +1619,9 @@
         if (saved.lastMidi && typeof window.applyMidiVisualOnly === 'function') window.applyMidiVisualOnly(saved.lastMidi.note, saved.lastMidi.freq);
         if (saved.fps && typeof window.applyFpsState === 'function') window.applyFpsState(saved.fps);
         if (saved.principle && typeof window.applyPrincipleState === 'function') window.applyPrincipleState(saved.principle);
+        if (saved.animFmt && typeof window.applyAnimFmtState === 'function') window.applyAnimFmtState(saved.animFmt);
         if (saved.vidLab && typeof window.applyVidLabState === 'function') window.applyVidLabState(saved.vidLab);
+        if (saved.vidStd && typeof window.applyVidStdState === 'function') window.applyVidStdState(saved.vidStd);
         if (saved.syn && typeof window.applySynState === 'function') window.applySynState(saved.syn);
       } finally {
         isApplyingRemote = prevApplying;
@@ -1643,9 +1650,13 @@
         partTabs: [
           'Part 1: Foundations & Text (Ch 1–2)',
           'Part 2: Graphics & Audio (Ch 3–4)',
-          'Part 3: Animation & Video (Ch 5–6)'
+          'Part 3: Animation (Ch 5)',
+          'Part 4: Video (Ch 6)'
         ],
-        slideCounter: function(id, p) { return 'Slide ' + id + ' / ' + p + '.5'; },
+        slideCounter: function(id, p) {
+          var total = presentationData[p - 1] ? presentationData[p - 1].slides.length : 5;
+          return 'Slide ' + id + ' / ' + p + '.' + total;
+        },
         badge: function(ch, id) { return ch + ' • Slide ' + id; },
         livePill: 'LIVE DEMO',
         prevBtn: '← Previous',
@@ -1664,7 +1675,7 @@
         nextSlideBadge: 'NEXT SLIDE',
         nextPartBadge: 'NEXT SECTION HANDOFF',
         endDeckTitle: 'End of Presentation',
-        endDeckDesc: 'All 15 slides across Parts 1–3 are complete. Use Blank (B) during Q&A or jump to any part tab above.',
+        endDeckDesc: 'All 18 slides across Parts 1–4 are complete. Use Blank (B) during Q&A or jump to any part tab above.',
         privateBadge: '🔒 PRIVATE • LAPTOP ONLY',
         scriptTitle: 'Full Explanation & Speaking Guide',
         demoTitle: 'Live Demo Cue',
@@ -1709,9 +1720,13 @@
         partTabs: [
           'القسم الأول: الأساسيات والنصوص (Ch 1–2)',
           'القسم الثاني: الصور والصوتيات (Ch 3–4)',
-          'القسم الثالث: الأنيميشن والفيديو (Ch 5–6)'
+          'القسم الثالث: الأنيميشن (Ch 5)',
+          'القسم الرابع: الفيديو (Ch 6)'
         ],
-        slideCounter: function(id, p) { return 'شريحة ' + id + ' / ' + p + '.5'; },
+        slideCounter: function(id, p) {
+          var total = presentationData[p - 1] ? presentationData[p - 1].slides.length : 5;
+          return 'شريحة ' + id + ' / ' + p + '.' + total;
+        },
         badge: function(ch, id) { return ch + ' • شريحة ' + id; },
         livePill: 'مختبر حي',
         prevBtn: 'السابق →',
@@ -1730,7 +1745,7 @@
         nextSlideBadge: 'الشريحة التالية',
         nextPartBadge: 'الانتقال للقسم التالي',
         endDeckTitle: 'نهاية العرض التقديمي',
-        endDeckDesc: 'تم إكمال جميع الشرائح الـ 15 عبر الأقسام الثلاثة. يمكنك الضغط على (B) لإخفاء الشريحة أثناء الأسئلة.',
+        endDeckDesc: 'تم إكمال جميع الشرائح الـ 18 عبر الأقسام الأربعة. يمكنك الضغط على (B) لإخفاء الشريحة أثناء الأسئلة.',
         privateBadge: '🔒 خاص • يظهر على اللابتوب فقط',
         scriptTitle: 'الشرح الكامل ودليل الإلقاء',
         demoTitle: 'توجيه التجربة التفاعلية الحية',
@@ -1773,7 +1788,7 @@
     };
 
     // =========================================================================
-    // 15 SLIDES DATA (EXACTLY 5 SLIDES PER PART — BILINGUAL EN / AR)
+    // 18 SLIDES DATA (PART 1: 5, PART 2: 5, PART 3: 4, PART 4: 4 — BILINGUAL EN / AR)
     // =========================================================================
     var presentationData = [
       // =======================================================================
@@ -3170,7 +3185,7 @@
       },
 
       // =======================================================================
-      // PART 3: ANIMATION & VIDEO (CHAPTERS 5–6) — 5 SLIDES
+      // PART 3: ANIMATION (CHAPTER 5) — 4 SLIDES
       // =======================================================================
       {
         slides: [
@@ -3178,29 +3193,29 @@
             id: '3.1',
             en: {
               chapter: 'Chapter 5',
-              title: 'Persistence of Vision & Frame Rate (FPS)',
+              title: 'Animation Basics, Optical Phenomena & Animation Space',
               bullets: [
-                '<strong>Persistence of Vision:</strong> The human retina retains an image for a fraction of a second after the stimulus disappears.',
-                '<strong>Phi Phenomenon:</strong> Displaying slightly different static images in rapid sequence creates the optical illusion of continuous motion.',
-                '<strong>Frame Rate Benchmarks:</strong> <strong>12 FPS</strong> (traditional hand-drawn animation), <strong>24 FPS</strong> (global cinema standard), <strong>30 FPS</strong> (TV broadcast), and <strong>60 FPS</strong> (smooth UI &amp; gaming).',
-                '<strong>Performance Trade-Off:</strong> Higher FPS delivers smoother motion but multiplies rendering workload and file size.'
+                '<strong>Definition:</strong> The act of making something come alive — an object moving across, into, or out of the screen to enrich visual appeal.',
+                '<strong>Two Optical Phenomena:</strong> <em>Persistence of Vision</em> (biological: retina briefly retains an image) and the <em>Phi Phenomenon</em> (psychological: brain bridges rapid still images into motion).',
+                '<strong>Four Core Uses:</strong> Artistic expression, storytelling, displaying data (scientific visualization), and instructional training.',
+                '<strong>Animation Space &amp; FPS:</strong> Rendered in <strong>2-D</strong> (flat/simple), <strong>2-1/2D</strong> (depth illusion via shadows &amp; forced perspective), or <strong>3-D</strong> (realistic); higher FPS boosts smoothness but multiplies file size &amp; rendering cost.'
               ],
-              labTitle: 'Live HTML5 Canvas Frame Rate Comparator (5, 12, 24, 60 FPS)'
+              labTitle: 'Live HTML5 Canvas FPS Comparator & Animation Space'
             },
             ar: {
               chapter: 'الفصل الخامس (Ch 5)',
-              title: 'ثبات الرؤية (Persistence of Vision) ومعدل الإطارات (FPS)',
+              title: 'أساسيات الأنيميشن والظواهر البصرية وفضاء الحركة',
               bullets: [
-                '<strong>ثبات الرؤية (Persistence of Vision):</strong> احتفاظ شبكية العين بالصورة لجزء من الثانية بعد اختفائها.',
-                '<strong>ظاهرة فاي (Phi Phenomenon):</strong> عرض صور ثابتة متتابعة بسرعة يخدع الدماغ ليدركها كحركة متصلة وسلسة.',
-                '<strong>معايير معدل الإطارات (FPS):</strong> <strong>12 FPS</strong> (الرسوم اليدوية)، <strong>24 FPS</strong> (معيار السينما)، <strong>30 FPS</strong> (التلفزيون)، و <strong>60 FPS</strong> (واجهات المستخدم والألعاب).',
-                '<strong>الموازنة مع الحجم:</strong> زيادة FPS تزيد نعومة الحركة لكنها تضاعف حمل المعالجة وحجم الملف.'
+                '<strong>التعريف:</strong> بث الحياة في الأشياء — حركة عنصر عبر الشاشة أو إليها أو خارجها لتعزيز الجانب البصري والجمالي.',
+                '<strong>ظاهرتان متكاملتان:</strong> <em>ثبات الرؤية (Persistence of Vision)</em> ظاهرة بيولوجية تحتفظ فيها الشبكية بالصورة للحظة، و<em>ظاهرة فاي (Phi Phenomenon)</em> ظاهرة نفسية يربط فيها الدماغ الصور الثابتة كحركة متصلة.',
+                '<strong>الاستخدامات الأربعة:</strong> الأغراض الفنية، سرد القصص، عرض البيانات (التصور العلمي)، والأغراض التعليمية والتدريبية.',
+                '<strong>فضاء الحركة ومعدل الإطارات (FPS):</strong> <strong>2-D</strong> (مسطح)، <strong>2-1/2D</strong> (وهم عمق بالظلال والمنظور)، و <strong>3-D</strong> (مجسم واقعي)؛ زيادة FPS ترفع السلاسة وتضاعف الحجم.'
               ],
-              labTitle: 'محاكي معدل الإطارات الحي (5, 12, 24, 60 FPS)'
+              labTitle: 'محاكي معدل الإطارات الحي (5, 12, 24, 60 FPS) وفضاء الحركة'
             },
             renderLab: function(lang) {
               var isAr = lang === 'ar';
-              return '<div style="display:flex; flex-direction:column; gap:12px;">' +
+              return '<div style="display:flex; flex-direction:column; gap:10px;">' +
                 '<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">' +
                 '<span style="font-size:13px; font-weight:800;">' + (isAr ? 'معدل الإطارات:' : 'Frame Rate:') + '</span>' +
                 '<div style="display:flex; gap:6px;">' +
@@ -3209,9 +3224,14 @@
                 }).join('') +
                 '</div>' +
                 '</div>' +
-                '<canvas id="cv-fps" width="500" height="180" style="height:180px;"></canvas>' +
-                '<div id="fps-desc" class="lab-box" style="font-size:12.5px; font-weight:700; color:var(--accent-text); text-align:center;">' +
+                '<canvas id="cv-fps" width="500" height="160" style="height:160px;"></canvas>' +
+                '<div id="fps-desc" class="lab-box" style="font-size:12px; font-weight:700; color:var(--accent-text); text-align:center; padding:9px;">' +
                 (isAr ? '24 FPS (معيار السينما): حركة انسيابية طبيعية للعين.' : '24 FPS (Cinema Standard): Smooth natural motion perceived by the human eye.') +
+                '</div>' +
+                '<div class="grid-3" style="font-size:11.5px; text-align:center;">' +
+                '<div class="lab-box" style="padding:9px;"><strong style="color:var(--accent-text);">2-D Space</strong><div style="color:#475569; margin-top:2px;">' + (isAr ? 'مسطح وبسيط وثابت' : 'Simple, flat &amp; static') + '</div></div>' +
+                '<div class="lab-box" style="padding:9px;"><strong style="color:var(--accent-text);">2-1/2D Space</strong><div style="color:#475569; margin-top:2px;">' + (isAr ? 'وهم عمق بالظلال والمنظور' : 'Illusion of depth via shadow') + '</div></div>' +
+                '<div class="lab-box" style="padding:9px;"><strong style="color:var(--accent-text);">3-D Space</strong><div style="color:#475569; margin-top:2px;">' + (isAr ? 'مجسم ومعقد وواقعي' : 'Complex &amp; realistic worlds') + '</div></div>' +
                 '</div>' +
                 '</div>';
             },
@@ -3265,14 +3285,14 @@
                 if (!c) return;
                 var ctx = c.getContext('2d');
                 ctx.clearRect(0, 0, c.width, c.height);
-                var cx = c.width / 2, cy = c.height / 2, r = 58;
+                var cx = c.width / 2, cy = c.height / 2, r = 52;
                 ctx.strokeStyle = '#E2E8F0';
                 ctx.lineWidth = 4;
                 ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
 
                 ctx.fillStyle = '#EA580C';
                 ctx.beginPath();
-                ctx.arc(cx + Math.cos(angle) * r, cy + Math.sin(angle) * r, 15, 0, Math.PI * 2);
+                ctx.arc(cx + Math.cos(angle) * r, cy + Math.sin(angle) * r, 14, 0, Math.PI * 2);
                 ctx.fill();
               }
               raf = requestAnimationFrame(loop);
@@ -3283,122 +3303,78 @@
             id: '3.2',
             en: {
               chapter: 'Chapter 5',
-              title: '2D/3D Animation, Tweening & 12 Principles',
+              title: "Disney's 12 Basic Principles of Animation",
               bullets: [
-                '<strong>2D Cel &amp; Path Animation:</strong> <em>Cel animation</em> layers transparent sheets; <em>Path animation</em> moves an object along a mathematical vector curve.',
-                '<strong>3D Animation &amp; Kinematics:</strong> Rigging 3D skeletons with joint constraints (Forward &amp; Inverse Kinematics).',
-                '<strong>Keyframing, Tweening &amp; Morphing:</strong> Designers set start/end <em>Keyframes</em>; software interpolates intermediate frames (<em>Tweening</em>) or blends one shape into another (<em>Morphing</em>).',
-                '<strong>Disney\'s 12 Principles:</strong> Include <em>Squash &amp; Stretch</em>, <em>Anticipation</em>, <em>Staging</em>, <em>Slow In &amp; Slow Out</em>, <em>Arcs</em>, <em>Timing</em>, and <em>Appeal</em>.'
+                '<strong>Timing &amp; Motion Flow:</strong> <em>Timing</em> (1), <em>Ease In &amp; Out</em> (8), and <em>Arcs</em> (9) control speed, acceleration, and natural curved paths.',
+                '<strong>Physics &amp; Weight:</strong> <em>Follow Through &amp; Overlapping Action</em> (3), <em>Anticipation</em> (10), and <em>Squash &amp; Stretch</em> (11) convey mass and momentum.',
+                '<strong>Clarity &amp; Workflow:</strong> <em>Secondary Action</em> (2), <em>Straight Ahead / Pose-to-Pose</em> (4), and <em>Staging</em> (5) structure readable scenes.',
+                '<strong>Character Craft:</strong> <em>Appeal</em> (6), <em>Solid Drawing</em> (7), and <em>Exaggeration</em> (12) deliver volume, charisma, and emotional punch.'
               ],
-              labTitle: 'Interactive Keyframe & Tweening Scrubber + 12 Principles'
+              labTitle: "Interactive 12 Principles Explorer (Ch 5 Order)"
             },
             ar: {
               chapter: 'الفصل الخامس (Ch 5)',
-              title: 'تقنيات 2D/3D و Tweening ومبادئ الأنيميشن الـ 12',
+              title: 'مبادئ ديزني الـ 12 الأساسية للأنيميشن',
               bullets: [
-                '<strong>التحريك 2D (Cel &amp; Path):</strong> يعتمد <em>Cel</em> على طبقات شفافة، بينما يُحرّك <em>Path</em> العنصر على مسار متجه (Vector).',
-                '<strong>التحريك ثلاثي الأبعاد (3D &amp; Kinematics):</strong> ربط الهياكل العظمية بقيود المفاصل لحركة واقعية.',
-                '<strong>Keyframing, Tweening &amp; Morphing:</strong> تحديد إطاري البداية والنهاية (<em>Keyframes</em>) ليقوم البرنامج بتوليد الإطارات البينية (<em>Tweening</em>) أو دمج شكل بآخر (<em>Morphing</em>).',
-                '<strong>مبادئ ديزني الـ 12:</strong> تشمل <em>الضغط والتمدد (Squash &amp; Stretch)</em>، <em>الاستباق (Anticipation)</em>، <em>التسارع والتباطؤ</em>، و <em>الأقواس</em>.'
+                '<strong>التوقيت وانسيابية الحركة:</strong> <em>Timing</em> (1)، <em>Ease In &amp; Out</em> (8)، و <em>Arcs</em> (9) لضبط السرعة والتسارع والمسارات المنحنية الطبيعية.',
+                '<strong>الفيزياء والوزن:</strong> <em>Follow Through</em> (3)، <em>Anticipation</em> (10)، و <em>Squash &amp; Stretch</em> (11) لمنح الإحساس بالكتلة والمرونة.',
+                '<strong>الوضوح وطريقة العمل:</strong> <em>Secondary Action</em> (2)، <em>Straight Ahead / Pose-to-Pose</em> (4)، و <em>Staging</em> (5) لبناء مشهد مفهوم.',
+                '<strong>بناء الشخصية:</strong> <em>Appeal</em> (6)، <em>Solid Drawing</em> (7)، و <em>Exaggeration</em> (12) لإبراز الحجم ثلاثي الأبعاد والجاذبية والتأثير.'
               ],
-              labTitle: 'شريط تمرير Keyframe & Tweening ومبادئ الأنيميشن الـ 12'
+              labTitle: 'مستكشف مبادئ الأنيميشن الـ 12 (بترتيب الفصل الخامس)'
             },
             renderLab: function(lang) {
               var isAr = lang === 'ar';
               var principles = [
-                '1. Squash & Stretch', '2. Anticipation', '3. Staging', '4. Straight Ahead / Pose',
-                '5. Follow Through', '6. Slow In & Slow Out', '7. Arcs', '8. Secondary Action',
-                '9. Timing', '10. Exaggeration', '11. Solid Drawing', '12. Appeal'
+                '1. Timing', '2. Secondary Action', '3. Follow Through', '4. Straight Ahead / Pose',
+                '5. Staging', '6. Appeal', '7. Solid Drawing', '8. Ease In & Out',
+                '9. Arcs', '10. Anticipation', '11. Squash & Stretch', '12. Exaggeration'
               ];
-              return '<div style="display:flex; flex-direction:column; gap:10px;">' +
+              return '<div style="display:flex; flex-direction:column; gap:12px;">' +
                 '<div class="lab-box">' +
-                '<div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:800; margin-bottom:6px;">' +
-                '<span>' + (isAr ? 'اسحب شريط Tweening (0% – 100%):' : 'Drag Tweening Progress (0% – 100%):') + '</span>' +
-                '<span id="tw-pct" class="mono" style="color:var(--accent);">50%</span>' +
-                '</div>' +
-                '<input type="range" id="tw-rng" min="0" max="100" step="1" value="50" oninput="drawTweenScrubber()" onchange="drawTweenScrubber()">' +
-                '<canvas id="cv-tw" width="500" height="100" style="height:100px; margin-top:8px;"></canvas>' +
-                '</div>' +
-                '<div class="lab-box">' +
-                '<div style="font-size:12px; font-weight:800; margin-bottom:6px;">' + (isAr ? 'مبادئ الأنيميشن الـ 12 (انقر للمعاينة):' : 'Disney\'s 12 Principles of Animation (Click):') + '</div>' +
-                '<div class="grid-4">' +
+                '<div style="font-size:12.5px; font-weight:800; margin-bottom:8px;">' + (isAr ? 'انقر على أي مبدأ من مبادئ الفصل الخامس (1–12):' : 'Click any Chapter 5 Principle (1–12) to inspect:') + '</div>' +
+                '<div class="grid-3">' +
                 principles.map(function(p, idx) {
-                  return '<button type="button" class="btn-chip ' + (idx === 0 ? 'active' : '') + '" id="pr-b-' + idx + '" onclick="selectPrinciple(' + idx + ')" style="font-size:11px; padding:6px;">' + p + '</button>';
+                  return '<button type="button" class="btn-chip ' + (idx === 0 ? 'active' : '') + '" id="pr-b-' + idx + '" onclick="selectPrinciple(' + idx + ')" style="font-size:11.5px; padding:8px 7px; text-align:center;">' + p + '</button>';
                 }).join('') +
                 '</div>' +
-                '<div id="pr-info" style="margin-top:8px; background:#FFFFFF; border:1px solid #CBD5E1; border-radius:8px; padding:8px; font-size:12px;">' +
-                (isAr ? '<strong>1. الضغط والتمدد (Squash &amp; Stretch):</strong> يعطي إحساساً بالوزن والمرونة أثناء الحركة مع الحفاظ على حجم الجسم.' : '<strong>1. Squash &amp; Stretch:</strong> Conveys weight and flexibility during motion while preserving object volume.') +
                 '</div>' +
+                '<div id="pr-info" class="lab-box" style="background:#FFFFFF; border:1.5px solid var(--accent-border); font-size:13px; line-height:1.6;">' +
+                (isAr
+                  ? '<strong>1. التوقيت (Timing):</strong> عدد الرسومات بين الوضعيات يحدد السرعة والوزن — رسومات أكثر تعني حركة أبطأ وأنعم، وأقل تعني أسرع وأكثر حدّة.'
+                  : '<strong>1. Timing:</strong> More drawings between poses slow and smooth the action; fewer drawings make it faster and crisper. Variety adds texture and interest.') +
                 '</div>' +
                 '</div>';
             },
             initLab: function(lang) {
               var isAr = lang === 'ar';
-              window.drawTweenScrubber = function() {
-                var twEl = document.getElementById('tw-rng');
-                var pctEl = document.getElementById('tw-pct');
-                if (!twEl || !pctEl) return;
-                var val = parseInt(twEl.value, 10);
-                if (!isFinite(val)) val = 50;
-                val = Math.min(100, Math.max(0, val));
-                pctEl.textContent = val + '%';
-                var t = val / 100;
-                var c = document.getElementById('cv-tw');
-                if (!c) return;
-                var ctx = c.getContext('2d');
-                ctx.clearRect(0, 0, c.width, c.height);
-
-                var x1 = 45, x2 = c.width - 45;
-                ctx.strokeStyle = '#CBD5E1';
-                ctx.setLineDash([4, 4]);
-                ctx.beginPath(); ctx.moveTo(x1, 50); ctx.lineTo(x2, 50); ctx.stroke();
-                ctx.setLineDash([]);
-
-                ctx.fillStyle = '#94A3B8';
-                ctx.fillRect(x1 - 12, 38, 24, 24);
-                ctx.strokeRect(x2 - 12, 38, 24, 24);
-
-                var curX = x1 + (x2 - x1) * t;
-                var stretch = 1 + 0.35 * Math.sin(t * Math.PI);
-                var squash = 1 - 0.25 * Math.sin(t * Math.PI);
-                ctx.save();
-                ctx.translate(curX, 50);
-                ctx.scale(stretch, squash);
-                ctx.fillStyle = '#EA580C';
-                ctx.beginPath();
-                ctx.roundRect(-16, -16, 32, 32, 8);
-                ctx.fill();
-                ctx.restore();
-              };
-              drawTweenScrubber();
-
               var pNotes = [
-                '<strong>1. Squash &amp; Stretch:</strong> Conveys weight and flexibility during motion while preserving object volume.',
-                '<strong>2. Anticipation:</strong> A small backward preparation movement before the main action (e.g., bending knees before jumping).',
-                '<strong>3. Staging:</strong> Directing the audience\'s eye clearly to the most important element in the scene.',
-                '<strong>4. Straight Ahead &amp; Pose-to-Pose:</strong> Drawing frame-by-frame sequentially vs. setting key poses first and tweening.',
-                '<strong>5. Follow Through &amp; Overlapping Action:</strong> Loosely tied parts continue moving after the main body stops.',
-                '<strong>6. Slow In &amp; Slow Out:</strong> Natural objects accelerate smoothly at the start and decelerate at the end.',
-                '<strong>7. Arcs:</strong> Natural biological movements follow curved trajectories rather than mechanical straight lines.',
-                '<strong>8. Secondary Action:</strong> Subtle supporting gestures that enrich the primary action.',
-                '<strong>9. Timing:</strong> The number of frames assigned to an action determines its perceived weight and mood.',
-                '<strong>10. Exaggeration:</strong> Pushing poses and expressions slightly beyond realism for clarity and impact.',
-                '<strong>11. Solid Drawing:</strong> Representing 3D volume, weight, and balance accurately on a 2D plane.',
-                '<strong>12. Appeal:</strong> Charismatic, readable design that engages the viewer.'
+                '<strong>1. Timing:</strong> More drawings between poses slow and smooth the action; fewer drawings make it faster and crisper. Variety adds texture and interest.',
+                '<strong>2. Secondary Action:</strong> Supporting motion that enriches and reinforces the main action, adding extra dimension to the character.',
+                '<strong>3. Follow Through &amp; Overlapping Action:</strong> When the main body stops, loosely attached parts (arms, hair, clothing, ears, tail) continue moving to catch up.',
+                '<strong>4. Straight Ahead &amp; Pose-to-Pose:</strong> <em>Straight ahead</em> draws sequentially for spontaneity; <em>Pose-to-Pose</em> charts key drawings first to control size, volume, and proportions.',
+                '<strong>5. Staging:</strong> Poses, actions, and shot framing (long, medium, close-up) must clearly communicate mood, attitude, and story continuity.',
+                '<strong>6. Appeal:</strong> Animated charisma — clear, easy-to-read design and personality that engage the audience, whether heroic, villainous, comic, or cute.',
+                '<strong>7. Solid Drawing:</strong> Form, weight, volume, solidity, and 3D illusion applied to color and movement.',
+                '<strong>8. Ease In &amp; Out:</strong> More drawings near start and end poses, fewer in the middle — softens beginnings and endings of motion.',
+                '<strong>9. Arcs:</strong> Nearly all natural actions (human/animal) follow curved circular paths for smooth flow; mechanical parts are the main exception.',
+                '<strong>10. Anticipation:</strong> A preparatory reverse movement before a major action (e.g., crouching before jumping) so the audience reads what comes next.',
+                '<strong>11. Squash &amp; Stretch:</strong> Creates the illusion of weight, volume, and elasticity during movement, dialogue, and facial expressions.',
+                '<strong>12. Exaggeration:</strong> Like a smart caricature of poses, expressions, or walks — not extreme distortion, but clarity and punch.'
               ];
               var pNotesAr = [
-                '<strong>1. الضغط والتمدد (Squash &amp; Stretch):</strong> يعطي إحساساً بالوزن والمرونة أثناء الحركة مع الحفاظ على حجم الجسم.',
-                '<strong>2. الاستباق (Anticipation):</strong> حركة تحضيرية عكسية صغيرة تسبق الحركة الأساسية (مثل ثني الركبتين قبل القفز).',
-                '<strong>3. التمهيد وتوجيه المشهد (Staging):</strong> توجيه عين الجمهور بوضوح إلى أهم عنصر أو فكرة في اللقطة.',
-                '<strong>4. الحركة المتتابعة والمخططة (Straight Ahead / Pose-to-Pose):</strong> الرسم إطاراً بإطار تلقائياً مقابل تحديد الوضعيات الرئيسية ثم توليد الإطارات البينية.',
-                '<strong>5. الاستمرارية وتداخل الحركة (Follow Through):</strong> استمرار حركة الأجزاء المرنة (الشعر، الملابس، الذيل) لحظة توقف الجسم الرئيسي.',
-                '<strong>6. التسارع والتباطؤ (Slow In &amp; Slow Out):</strong> زيادة عدد الإطارات عند البداية والنهاية لتنعيم الحركة وجعلها أكثر واقعية.',
-                '<strong>7. الأقواس (Arcs):</strong> تتبع الحركات الطبيعية للكائنات مسارات منحنية بدلاً من خطوط مستقيمة ميكانيكية.',
-                '<strong>8. الحركة الثانوية (Secondary Action):</strong> حركات مساندة لطيفة تغني الحركة الأساسية وتضيف عمقاً للشخصية.',
-                '<strong>9. التوقيت (Timing):</strong> عدد الإطارات المخصص للحركة يحدد الإحساس بوزنها وسرعتها ومزاج المشهد.',
-                '<strong>10. المبالغة (Exaggeration):</strong> تعزيز التعبيرات والوضعيات بذكاء لإبراز الفكرة وزيادة التأثير البصري.',
-                '<strong>11. الرسم الصلب (Solid Drawing):</strong> إبراز الكتلة والوزن والعمق ثلاثي الأبعاد والتوازن داخل الرسم ثنائي الأبعاد.',
-                '<strong>12. الجاذبية (Appeal):</strong> تصميم شخصية واضحة وجذابة تشد اهتمام الجمهور سواء كانت بطولية أو كوميدية.'
+                '<strong>1. التوقيت (Timing):</strong> عدد الرسومات بين الوضعيات يحدد السرعة والوزن — رسومات أكثر تعني حركة أبطأ وأنعم، وأقل تعني أسرع وأكثر حدّة.',
+                '<strong>2. الحركة الثانوية (Secondary Action):</strong> حركة مساندة تغني الحركة الأساسية وتدعمها وتضيف بُعداً وحيوية للشخصية.',
+                '<strong>3. الاستمرارية وتداخل الحركة (Follow Through):</strong> عندما يتوقف الجسم الرئيسي، تستمر الأجزاء المرنة (الذراعين، الشعر، الملابس، الذيل) في الحركة لحظة للحاق به.',
+                '<strong>4. الحركة المتتابعة والمخططة (Straight Ahead / Pose-to-Pose):</strong> المتتابعة تعطي عفوية لكن قد تُفقد التناسب؛ أما Pose-to-Pose فتضبط الإطارات المفتاحية والأحجام والتوازن بدقة.',
+                '<strong>5. التمهيد وتوجيه المشهد (Staging):</strong> وضعية الشخصية وزاوية اللقطة (بعيدة، متوسطة، قريبة) توصل المزاج والفكرة واستمرارية القصة بوضوح.',
+                '<strong>6. الجاذبية (Appeal):</strong> كاريزما الشخصية عبر تصميم واضح وسهل القراءة يشد الجمهور — سواء كانت بطولية، شريرة، كوميدية، أو لطيفة.',
+                '<strong>7. الرسم الصلب (Solid Drawing):</strong> تطبيق مبادئ الشكل والكتلة والوزن ووهم الأبعاد الثلاثية داخل الحركة والألوان.',
+                '<strong>8. التسارع والتباطؤ (Ease In &amp; Out):</strong> زيادة الرسومات قرب البداية والنهاية وتقليلها في الوسط لتنعيم انطلاق وتوقف الحركة.',
+                '<strong>9. الأقواس (Arcs):</strong> تتبع معظم حركات الإنسان والحيوان مسارات منحنية طبيعية؛ الاستثناء الرئيسي هو الأجزاء الميكانيكية.',
+                '<strong>10. الاستباق (Anticipation):</strong> حركة تحضيرية عكسية تسبق الحركة الكبرى (مثل ثني الركبتين قبل القفز) لتهيئة عين المشاهد.',
+                '<strong>11. الضغط والتمدد (Squash &amp; Stretch):</strong> يمنح إحساساً بالوزن والحجم والمرونة أثناء الحركة والحوار وتعبيرات الوجه.',
+                '<strong>12. المبالغة (Exaggeration):</strong> ليست تشويهاً متطرفاً، بل تعزيز مدروس يشبه الكاريكاتير في التعبيرات والمشي لإيضاح الفكرة.'
               ];
               var activePrincipleIdx = 0;
               function renderPrinciple(i) {
@@ -3431,29 +3407,249 @@
           {
             id: '3.3',
             en: {
-              chapter: 'Chapter 6',
-              title: 'Digital Video Fundamentals & Broadcast Standards',
+              chapter: 'Chapter 5',
+              title: 'Animation Techniques & Computer Animation',
               bullets: [
-                '<strong>Aspect Ratios:</strong> <strong>4:3</strong> (legacy CRT TV), <strong>16:9</strong> (widescreen HD/4K), and <strong>9:16</strong> (vertical mobile video).',
-                '<strong>Interlaced (i) vs. Progressive (p):</strong> <em>Interlaced</em> (1080i) draws odd lines then even lines in two fields; <em>Progressive</em> (1080p) draws all horizontal lines simultaneously for sharper motion.',
-                '<strong>Global Broadcast Standards:</strong> <strong>NTSC</strong> (North America/Japan — 29.97/30 fps), <strong>PAL</strong> (Europe/Middle East — 25 fps), and <strong>SECAM</strong> (France/Eastern Europe — 25 fps).',
-                '<strong>Digital Video Resolutions:</strong> <strong>720p HD</strong> (1280×720), <strong>1080p Full HD</strong> (1920×1080), and <strong>4K UHD</strong> (3840×2160).'
+                '<strong>Cel Animation:</strong> Progressively different graphics on clear celluloid sheets; starts with <em>Keyframes</em> (first &amp; last frame), fills in-between via <em>Tweening</em>, followed by the <em>Pencil Test</em>.',
+                '<strong>Path Animation:</strong> Moves an object along a predetermined straight or curved path; object shape stays constant (may resize or reshape).',
+                '<strong>Computer Animation Core:</strong> Software automates tweening; <em>Kinematics</em> (motion of jointed structures), <em>Inverse Kinematics</em> (linked objects with limits), and <em>Morphing</em> (transforming one image into another).',
+                '<strong>3 Computer Animation Levels:</strong> <strong>Basic</strong> (wipes, dissolves, path logos), <strong>Intermediate</strong> (cel &amp; special effects), and <strong>Advanced</strong> (3D films like <em>Toy Story</em> &amp; <em>A Bug\'s Life</em>).'
               ],
-              labTitle: 'Live Aspect Ratio & Scan-Line Visualizer'
+              labTitle: 'Interactive Keyframe & Tweening Scrubber + 3 Levels'
+            },
+            ar: {
+              chapter: 'الفصل الخامس (Ch 5)',
+              title: 'تقنيات التحريك والأنيميشن الحاسوبي',
+              bullets: [
+                '<strong>التحريك بالطبقات (Cel Animation):</strong> رسومات متتابعة على أوراق سليلويد شفافة؛ تبدأ بـ <em>Keyframes</em> (أول وآخر إطار)، يليها <em>Tweening</em> لتوليد الإطارات البينية، ثم اختبار القلم (<em>Pencil Test</em>).',
+                '<strong>التحريك بالمسار (Path Animation):</strong> تحريك العنصر على مسار مستقيم أو منحنٍ محدد مسبقاً مع بقاء شكله ثابتاً (قد يتغير حجمه).',
+                '<strong>الأنيميشن الحاسوبي:</strong> يولّد البرنامج الإطارات تلقائياً؛ <em>Kinematics</em> (حركة المفاصل)، <em>Inverse Kinematics</em> (ربط العناصر بحدود حركة)، و <em>Morphing</em> (تحويل صورة لأخرى).',
+                '<strong>المستويات الثلاثة:</strong> <strong>أساسي</strong> (انتقالات وشعارات)، <strong>متوسط</strong> (Cel ومؤثرات خاصة)، و <strong>متقدم</strong> (ثلاثي الأبعاد مثل <em>Toy Story</em> و <em>A Bug\'s Life</em>).'
+              ],
+              labTitle: 'شريط تمرير Keyframe & Tweening ومستويات الأنيميشن الثلاثة'
+            },
+            renderLab: function(lang) {
+              var isAr = lang === 'ar';
+              return '<div style="display:flex; flex-direction:column; gap:12px;">' +
+                '<div class="lab-box">' +
+                '<div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:800; margin-bottom:6px;">' +
+                '<span>' + (isAr ? 'اسحب شريط Tweening (0% – 100%):' : 'Drag Tweening Progress (0% – 100%):') + '</span>' +
+                '<span id="tw-pct" class="mono" style="color:var(--accent);">50%</span>' +
+                '</div>' +
+                '<input type="range" id="tw-rng" min="0" max="100" step="1" value="50" oninput="drawTweenScrubber()" onchange="drawTweenScrubber()">' +
+                '<canvas id="cv-tw" width="500" height="125" style="height:125px; margin-top:8px;"></canvas>' +
+                '<div style="display:flex; justify-content:space-between; font-size:11px; color:#64748B; margin-top:4px;">' +
+                '<span>' + (isAr ? 'Keyframe A (البداية)' : 'Keyframe A (Start)') + '</span>' +
+                '<span>' + (isAr ? 'إطارات Tweening البينية' : 'In-between Tween Frames') + '</span>' +
+                '<span>' + (isAr ? 'Keyframe B (النهاية)' : 'Keyframe B (End)') + '</span>' +
+                '</div>' +
+                '</div>' +
+                '<div class="grid-3" style="font-size:11.5px; text-align:center;">' +
+                '<div class="lab-box" style="padding:10px;"><strong style="color:var(--accent-text);">' + (isAr ? '1. أساسي (Basic)' : '1. Basic') + '</strong><div style="color:#475569; margin-top:3px;">' + (isAr ? 'Wipes، Dissolves، وشعارات Path' : 'Wipes, dissolves &amp; path logos') + '</div></div>' +
+                '<div class="lab-box" style="padding:10px;"><strong style="color:var(--accent-text);">' + (isAr ? '2. متوسط (Intermediate)' : '2. Intermediate') + '</strong><div style="color:#475569; margin-top:3px;">' + (isAr ? 'Cel animation ومؤثرات لونية' : 'Cel animation &amp; special effects') + '</div></div>' +
+                '<div class="lab-box" style="padding:10px;"><strong style="color:var(--accent-text);">' + (isAr ? '3. متقدم (Advanced)' : '3. Advanced') + '</strong><div style="color:#475569; margin-top:3px;">' + (isAr ? 'أفلام 3D مثل Toy Story' : '3D films like Toy Story') + '</div></div>' +
+                '</div>' +
+                '</div>';
+            },
+            initLab: function() {
+              window.drawTweenScrubber = function() {
+                var twEl = document.getElementById('tw-rng');
+                var pctEl = document.getElementById('tw-pct');
+                if (!twEl || !pctEl) return;
+                var val = parseInt(twEl.value, 10);
+                if (!isFinite(val)) val = 50;
+                val = Math.min(100, Math.max(0, val));
+                pctEl.textContent = val + '%';
+                var t = val / 100;
+                var c = document.getElementById('cv-tw');
+                if (!c) return;
+                var ctx = c.getContext('2d');
+                ctx.clearRect(0, 0, c.width, c.height);
+
+                var x1 = 48, x2 = c.width - 48, cy = 62;
+                ctx.strokeStyle = '#CBD5E1';
+                ctx.setLineDash([4, 4]);
+                ctx.beginPath(); ctx.moveTo(x1, cy); ctx.lineTo(x2, cy); ctx.stroke();
+                ctx.setLineDash([]);
+
+                ctx.fillStyle = '#94A3B8';
+                ctx.fillRect(x1 - 12, cy - 12, 24, 24);
+                ctx.strokeStyle = '#64748B';
+                ctx.strokeRect(x2 - 12, cy - 12, 24, 24);
+
+                var curX = x1 + (x2 - x1) * t;
+                var stretch = 1 + 0.35 * Math.sin(t * Math.PI);
+                var squash = 1 - 0.25 * Math.sin(t * Math.PI);
+                ctx.save();
+                ctx.translate(curX, cy);
+                ctx.scale(stretch, squash);
+                ctx.fillStyle = '#EA580C';
+                ctx.beginPath();
+                ctx.roundRect(-16, -16, 32, 32, 8);
+                ctx.fill();
+                ctx.restore();
+              };
+              drawTweenScrubber();
+            }
+          },
+          {
+            id: '3.4',
+            en: {
+              chapter: 'Chapter 5',
+              title: 'Animation Process, File Formats & Success Tips',
+              bullets: [
+                '<strong>2-Step Workflow:</strong> Organize → pick tool → build/tweak → post-process. <strong>Step 1 (Planning):</strong> problem, storyboard, characters/objects. <strong>Step 2 (Implementation):</strong> production, post-production, playback test &amp; review, amendments, delivery.',
+                '<strong>Studio Case — Pixar (<em>Monsters, Inc.</em>):</strong> Scales Planning &amp; Implementation into a full 3D pipeline (story pitch, storyboards, scratch voices, reels, color scripts, modeling/avars, lighting, Renderfarm &amp; final edit).',
+                '<strong>File Formats:</strong> <span class="mono">.dir/.dcr</span> (Director), <span class="mono">.fli/.flc</span> (AnimatorPro), <span class="mono">.max</span> (3D Studio Max), <span class="mono">.pics</span> (SuperCard/Director), <span class="mono">.fla/.swf</span> (Flash), and <strong>GIF89a</strong> (multi-image Web GIF).',
+                '<strong>Tips &amp; Tools:</strong> Use animation carefully and sparingly; demand capable hardware &amp; compress for the Web. Classic tools: Flash, Kai\'s Spheroid Designer, Alias|Wavefront Maya, NewTek Lightwave.'
+              ],
+              labTitle: 'Interactive File Formats & Animation Workflow Lab'
+            },
+            ar: {
+              chapter: 'الفصل الخامس (Ch 5)',
+              title: 'مراحل إنتاج الأنيميشن وصيغ الملفات ونصائح النجاح',
+              bullets: [
+                '<strong>منهجية الخطوتين:</strong> نظّم الخطوات ← اختر الأداة ← ابنِ وعدّل ← معالجة لاحقة. <strong>التخطيط:</strong> تحديد المشكلة، Storyboard، والشخصيات. <strong>التنفيذ:</strong> إنتاج، ما بعد الإنتاج، اختبار ومراجعة، تعديلات، وتسليم.',
+                '<strong>مثال Pixar (<em>Monsters, Inc.</em>):</strong> يوسّع التخطيط والتنفيذ إلى خط إنتاج 3D متكامل (فكرة القصة، Storyboard، أصوات Scratch، Color Scripts، النمذجة وAvars، الإضاءة، مزرعة الرندر، والمونتاج النهائي).',
+                '<strong>صيغ الملفات:</strong> <span class="mono">.dir/.dcr</span> (Director)، <span class="mono">.fli/.flc</span> (AnimatorPro)، <span class="mono">.max</span> (3D Studio Max)، <span class="mono">.pics</span>، <span class="mono">.fla/.swf</span> (Flash)، و <strong>GIF89a</strong> (لتحريك صور الويب).',
+                '<strong>نصائح النجاح والأدوات:</strong> استخدم الحركة باعتدال، الأجهزة القوية ضرورية، والضغط مهم جداً للويب. أدوات كلاسيكية: Flash، Spheroid Designer، Maya، و Lightwave.'
+              ],
+              labTitle: 'مختبر صيغ ملفات الأنيميشن ومراحل الإنتاج'
+            },
+            renderLab: function(lang) {
+              var isAr = lang === 'ar';
+              var fmts = ['.dir / .dcr', '.fli / .flc', '.max', '.pics', '.fla / .swf', 'GIF89a'];
+              return '<div style="display:flex; flex-direction:column; gap:11px;">' +
+                '<div class="lab-box">' +
+                '<div style="font-size:12px; font-weight:800; margin-bottom:7px;">' + (isAr ? 'اختر صيغة ملف أنيميشن للمقارنة:' : 'Select an Animation File Format to Compare:') + '</div>' +
+                '<div class="grid-3" style="margin-bottom:8px;">' +
+                fmts.map(function(f, i) {
+                  return '<button type="button" class="btn-chip ' + (i === 0 ? 'active' : '') + ' mono" id="af-b-' + i + '" onclick="selectAnimFormat(' + i + ')" style="font-size:11.5px; padding:7px 6px;">' + f + '</button>';
+                }).join('') +
+                '</div>' +
+                '<div id="af-detail" style="background:#FFFFFF; border:1px solid var(--accent-border); border-radius:9px; padding:9px; font-size:12.5px;"></div>' +
+                '</div>' +
+                '<div class="lab-box">' +
+                '<div style="display:flex; gap:6px; margin-bottom:8px;">' +
+                '<button type="button" class="btn-chip active" id="aw-b-0" onclick="selectAnimStep(0)" style="flex:1;">' + (isAr ? '1. التخطيط (Planning)' : '1. Planning') + '</button>' +
+                '<button type="button" class="btn-chip" id="aw-b-1" onclick="selectAnimStep(1)" style="flex:1;">' + (isAr ? '2. التنفيذ (Implementation)' : '2. Implementation') + '</button>' +
+                '<button type="button" class="btn-chip" id="aw-b-2" onclick="selectAnimStep(2)" style="flex:1;">' + (isAr ? 'أدوات ونصائح' : 'Tools &amp; Tips') + '</button>' +
+                '</div>' +
+                '<div id="aw-detail" style="background:#FFFFFF; border:1px solid #CBD5E1; border-radius:9px; padding:9px; font-size:12.2px; line-height:1.55;"></div>' +
+                '</div>' +
+                '</div>';
+            },
+            initLab: function(lang) {
+              var isAr = lang === 'ar';
+              var fmtNotes = isAr ? [
+                '<strong><span class="mono">.dir</span> و <span class="mono">.dcr</span> — Macromedia Director:</strong> <code>.dir</code> ملف المشروع القابل للتعديل، و <code>.dcr</code> نسخة مضغوطة للعرض عبر الويب/المشغل.',
+                '<strong><span class="mono">.fli</span> و <span class="mono">.flc</span> — Autodesk AnimatorPro:</strong> صيغ رسوم متحركة نقطية كلاسيكية لتشغيل متسلسل سريع.',
+                '<strong><span class="mono">.max</span> — 3D Studio Max:</strong> يحفظ المشاهد ثلاثية الأبعاد، المجسمات، الإضاءة، والإطارات المفتاحية.',
+                '<strong><span class="mono">.pics</span> — SuperCard &amp; Director:</strong> صيغة لتخزين سلسلة صور (PICT) كإطارات متتابعة على أنظمة Mac القديمة.',
+                '<strong><span class="mono">.fla</span> و <span class="mono">.swf</span> — Flash:</strong> <code>.fla</code> ملف المصدر للتصميم والتعديل، و <code>.swf</code> الملف المضغوط الخفيف للنشر على الويب.',
+                '<strong>GIF89a — صور الويب المتحركة:</strong> إصدار مطوّر من GIF يضم عدة إطارات داخل ملف واحد لعرضها في المتصفح (بأدوات مثل GIFmation أو ULead GIF Animator).'
+              ] : [
+                '<strong><span class="mono">.dir</span> &amp; <span class="mono">.dcr</span> — Director:</strong> Authoring project (<code>.dir</code>) and compressed Shockwave playback file (<code>.dcr</code>) for interactive multimedia.',
+                '<strong><span class="mono">.fli</span> &amp; <span class="mono">.flc</span> — AnimatorPro:</strong> Classic raster animation formats storing sequential frame changes.',
+                '<strong><span class="mono">.max</span> — 3D Studio Max:</strong> Native 3D scene format storing geometry, cameras, lighting, and animation curves.',
+                '<strong><span class="mono">.pics</span> — SuperCard &amp; Director:</strong> Sequence container grouping multiple frame images together.',
+                '<strong><span class="mono">.fla</span> &amp; <span class="mono">.swf</span> — Flash:</strong> Editable source file (<code>.fla</code>) paired with compact vector Web output (<code>.swf</code>).',
+                '<strong>GIF89a — Multi-Image Web GIF:</strong> Bundles multiple frames inside one GIF file for browser playback (built with GIFmation or ULead GIF Animator).'
+              ];
+              var stepNotes = isAr ? [
+                '<strong>الخطوة 1 — التخطيط (Planning):</strong><br>• تحديد المشكلة أو الهدف من الأنيميشن<br>• تصميم الحل ورسم <strong>Storyboard</strong> للمشاهد<br>• تحديد الشخصيات والعناصر التي ستظهر في العرض',
+                '<strong>الخطوة 2 — التنفيذ (Implementation):</strong><br>• بدء الإنتاج (Production) ثم ما بعد الإنتاج (Post-production)<br>• اختبار التشغيل والمراجعة (Test playback &amp; review)<br>• إجراء التعديلات (Amendments) ثم التسليم والتغليف (Delivery)',
+                '<strong>نصائح النجاح والأدوات (Ch 5):</strong><br>• استخدم الأنيميشن بحذر واعتدال (sparingly) حتى لا يشتت الجمهور<br>• الجودة العالية تتطلب شاشات وأجهزة ومعالجة قوية + ضغط للويب<br>• أدوات: Flash • Kai\'s Spheroid Designer • Maya • Lightwave'
+              ] : [
+                '<strong>Step 1 — Planning:</strong><br>• Decide on the problem to be solved<br>• Design a solution using a <strong>Storyboard</strong><br>• Determine characters and objects that will appear',
+                '<strong>Step 2 — Implementation:</strong><br>• Start production &amp; complete post-production<br>• Test playback and review carefully<br>• Apply amendments, then delivery or packaging',
+                '<strong>Success Tips &amp; Tools (Ch 5):</strong><br>• Use animation carefully and sparingly so it supports the message<br>• High quality needs strong hardware/displays + Web compression<br>• Tools: Flash • Kai\'s Spheroid Designer • Maya • Lightwave'
+              ];
+              var activeFmt = 0, activeStep = 0;
+              function renderAnimFmt() {
+                for (var i = 0; i < fmtNotes.length; i++) {
+                  var bf = document.getElementById('af-b-' + i);
+                  if (bf) bf.className = (i === activeFmt ? 'btn-chip active mono' : 'btn-chip mono');
+                }
+                var fd = document.getElementById('af-detail');
+                if (fd) fd.innerHTML = fmtNotes[activeFmt];
+                for (var j = 0; j < stepNotes.length; j++) {
+                  var bs = document.getElementById('aw-b-' + j);
+                  if (bs) bs.className = (j === activeStep ? 'btn-chip active' : 'btn-chip');
+                }
+                var sd = document.getElementById('aw-detail');
+                if (sd) sd.innerHTML = stepNotes[activeStep];
+              }
+              window.getAnimFmtState = function() {
+                return { fmt: activeFmt, step: activeStep };
+              };
+              window.applyAnimFmtState = function(st) {
+                if (!st || typeof st !== 'object') return;
+                if (typeof st.fmt === 'number' && st.fmt >= 0 && st.fmt < fmtNotes.length) activeFmt = st.fmt;
+                if (typeof st.step === 'number' && st.step >= 0 && st.step < stepNotes.length) activeStep = st.step;
+                renderAnimFmt();
+              };
+              window.selectAnimFormat = function(idx) {
+                window.applyAnimFmtState({ fmt: idx, step: activeStep });
+                if (!isApplyingRemote && typeof emitActionState === 'function') {
+                  emitActionState('animFmt', window.getAnimFmtState());
+                }
+              };
+              window.selectAnimStep = function(idx) {
+                window.applyAnimFmtState({ fmt: activeFmt, step: idx });
+                if (!isApplyingRemote && typeof emitActionState === 'function') {
+                  emitActionState('animFmt', window.getAnimFmtState());
+                }
+              };
+              renderAnimFmt();
+            }
+          }
+        ]
+      },
+      // =======================================================================
+      // PART 4: VIDEO (CHAPTER 6) — 4 SLIDES
+      // =======================================================================
+      {
+        slides: [
+          {
+            id: '4.1',
+            en: {
+              chapter: 'Chapter 6',
+              title: 'Concept of Video, Analog vs. Digital & Digitizing',
+              bullets: [
+                '<strong>Video Demand &amp; Camera CCD:</strong> Highest performance demand on CPU, memory &amp; storage. Camera <strong>CCD</strong> converts light into 3 color channels + <strong>sync</strong> pulses.',
+                '<strong>Analog Composite Video:</strong> Combines brightness, color &amp; sync into one voltage wave → color blending, low clarity, generation loss, hard editing, and <em>illegal NTSC colors</em> vs. RGB monitors.',
+                '<strong>Interlacing &amp; Tape Care:</strong> TV draws odd then even lines (<strong>Interlaced</strong>; use a de-interlacing filter for still grabs). Fast-forward &amp; rewind new analog tapes for even tension.',
+                '<strong>Digital Video &amp; Digitizing:</strong> Lower cost with no A/D loss. Captures analog sources via a <strong>Video Capture Card (ADC)</strong> to PC for editing; needs fast CPU, RAM, FireWire &amp; big fast disk.'
+              ],
+              labTitle: 'Video Digitizing Pipeline & Scan-Line Visualizer'
             },
             ar: {
               chapter: 'الفصل السادس (Ch 6)',
-              title: 'أساسيات الفيديو الرقمي ومعايير البث التلفزيوني',
+              title: 'مفهوم الفيديو، التناظري مقابل الرقمي وعملية الرقمنة',
               bullets: [
-                '<strong>نسب الأبعاد (Aspect Ratios):</strong> <strong>4:3</strong> (التلفزيون القديم)، <strong>16:9</strong> (الشاشات العريضة HD/4K)، و <strong>9:16</strong> (الفيديو العمودي للهواتف).',
-                '<strong>المسح المتشابك (Interlaced) مقابل التقدمي (Progressive):</strong> يرسم <em>1080i</em> الخطوط الفردية ثم الزوجية، بينما يرسم <em>1080p</em> كل الخطوط دفعة واحدة.',
-                '<strong>معايير البث العالمية:</strong> <strong>NTSC</strong> (أمريكا واليابان — 30 fps)، <strong>PAL</strong> (أوروبا والشرق الأوسط — 25 fps)، و <strong>SECAM</strong> (فرنسا وشرق أوروبا — 25 fps).',
-                '<strong>الدقات القياسية:</strong> <strong>720p HD</strong> (1280×720)، <strong>1080p Full HD</strong> (1920×1080)، و <strong>4K UHD</strong> (3840×2160).'
+                '<strong>أداء الفيديو وشريحة CCD:</strong> يفرض الفيديو أعلى متطلبات على المعالج والذاكرة والتخزين. تحوّل <strong>CCD</strong> الضوء إلى 3 قنوات لونية ونبضات مزامنة (<strong>Sync</strong>).',
+                '<strong>الفيديو التناظري المركب (Composite):</strong> يدمج السطوع واللون والمزامنة في موجة جهد واحدة → تداخل ألوان، ضعف وضوح، فقدان بالجودة عند النسخ، وألوان NTSC <em>غير قانونية</em> مقارنة بـ RGB.',
+                '<strong>التشابك والعناية بالأشرطة:</strong> يرسم التلفزيون الخطوط الفردية ثم الزوجية (<strong>Interlaced</strong>؛ يحتاج فلتر De-interlacing للصور الثابتة). لفّ الشريط الجديد للنهاية وأعده لتوزيع الشد.',
+                '<strong>الفيديو الرقمي والرقمنة (Digitizing):</strong> تكلفة أقل بلا تدهور A/D. عبر <strong>بطاقة التقاط الفيديو (ADC)</strong> إلى الحاسوب للمونتاج؛ ويتطلب معالجاً سريعاً، RAM كبيرة، FireWire، وقرصاً ضخماً وسريعاً.'
               ],
-              labTitle: 'معاين أبعاد الشاشة (Aspect Ratio) وخطوط المسح'
+              labTitle: 'مسار رقمنة الفيديو ومعاين أبعاد الشاشة وخطوط المسح'
             },
-            renderLab: function() {
-              return '<div style="display:flex; flex-direction:column; gap:12px;">' +
+            renderLab: function(lang) {
+              var isAr = lang === 'ar';
+              var flow = isAr
+                ? ['مصدر تناظري (VCR)', 'بطاقة التقاط (ADC)', 'حاسوب ومونتاج', 'شاشة / DAC']
+                : ['VCR / Camera (Analog)', 'Capture Card (ADC)', 'PC & Editing', 'Display (DAC)'];
+              return '<div style="display:flex; flex-direction:column; gap:10px;">' +
+                '<div class="lab-box" style="padding:10px;">' +
+                '<div style="font-size:11.5px; font-weight:800; color:var(--accent-text); margin-bottom:6px; text-align:center;">' + (isAr ? 'مسار تحويل الفيديو التناظري إلى رقمي (Digitizing Pipeline)' : 'Analog → Digital Video Digitizing Pipeline') + '</div>' +
+                '<div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:5px; font-size:11px; font-weight:700;">' +
+                flow.map(function(step, i) {
+                  return '<span style="background:#FFFFFF; border:1px solid var(--accent-border); border-radius:7px; padding:5px 7px; color:var(--text-main);">' + step + '</span>' +
+                    (i < flow.length - 1 ? '<span style="color:var(--accent); font-weight:900;">' + (isAr ? '←' : '→') + '</span>' : '');
+                }).join('') +
+                '</div>' +
+                '</div>' +
                 '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;">' +
                 '<div style="display:flex; gap:6px;">' +
                 '<button type="button" class="btn-chip" id="r-43" onclick="setVidRatio(\'4:3\')">4:3</button>' +
@@ -3465,11 +3661,10 @@
                 '<button type="button" class="btn-chip" id="sc-i" onclick="setVidScan(\'i\')">1080i Interlaced</button>' +
                 '</div>' +
                 '</div>' +
-                '<canvas id="cv-vid-ar" width="500" height="175" style="height:175px;"></canvas>' +
-                '<div class="grid-3" style="font-size:12px; text-align:center;">' +
-                '<div class="lab-box"><strong>NTSC</strong><div>29.97 / 30 fps (US/JP)</div></div>' +
-                '<div class="lab-box"><strong>PAL</strong><div>25 fps (EU/Middle East)</div></div>' +
-                '<div class="lab-box"><strong>SECAM</strong><div>25 fps (France/E. EU)</div></div>' +
+                '<canvas id="cv-vid-ar" width="500" height="165" style="height:165px;"></canvas>' +
+                '<div class="grid-2" style="font-size:11.5px; text-align:center;">' +
+                '<div class="lab-box" style="padding:8px;"><strong>' + (isAr ? 'التناظري (Analog)' : 'Analog Composite') + '</strong><div style="color:#475569;">' + (isAr ? 'موجة واحدة • فقدان بالنسخ • ألوان محدودة' : 'Single wave • Generation loss • Limited color') + '</div></div>' +
+                '<div class="lab-box" style="padding:8px;"><strong>' + (isAr ? 'الرقمي (Digital)' : 'Digital Video') + '</strong><div style="color:#475569;">' + (isAr ? 'أرقام ثنائية • نسخ نقي • مونتاج سهل' : 'Numerical • Lossless copies • Easy editing') + '</div></div>' +
                 '</div>' +
                 '</div>';
             },
@@ -3480,13 +3675,13 @@
                 if (!c) return;
                 var ctx = c.getContext('2d');
                 ctx.clearRect(0, 0, c.width, c.height);
-                var w = 248, h = 140;
-                if (ratio === '4:3') { w = 186; h = 140; }
-                else if (ratio === '9:16') { w = 88; h = 154; }
+                var w = 236, h = 133;
+                if (ratio === '4:3') { w = 178; h = 133; }
+                else if (ratio === '9:16') { w = 82; h = 146; }
                 var x = (c.width - w) / 2, y = (c.height - h) / 2;
 
                 var g = ctx.createLinearGradient(x, y, x + w, y + h);
-                g.addColorStop(0, '#EA580C'); g.addColorStop(1, '#4F46E5');
+                g.addColorStop(0, '#7C3AED'); g.addColorStop(1, '#4F46E5');
                 ctx.fillStyle = g;
                 ctx.beginPath(); ctx.roundRect(x, y, w, h, 10); ctx.fill();
 
@@ -3542,32 +3737,32 @@
             }
           },
           {
-            id: '3.4',
+            id: '4.2',
             en: {
               chapter: 'Chapter 6',
-              title: 'Video Compression, Codecs & Containers',
+              title: 'Digital Video Architecture, Compression & Codecs',
               bullets: [
-                '<strong>Raw Video Bandwidth:</strong> Uncompressed 1080p 24-bit video at 30 FPS requires ~180 MB/sec (<strong>10.8 GB/minute</strong>), making compression essential.',
-                '<strong>Spatial vs. Temporal Compression:</strong> <em>Spatial (Intra-frame)</em> compresses pixels within a single frame; <em>Temporal (Inter-frame)</em> stores only differences between consecutive frames (I, P, and B frames).',
-                '<strong>Lossless vs. Lossy:</strong> Lossless preserves exact data for studio editing; Lossy reduces size by 50×–100× for streaming.',
-                '<strong>Codecs vs. Containers:</strong> A <em>Codec</em> (<span class="mono">H.264/AVC, H.265/HEVC, AV1</span>) encodes/decodes streams; a <em>Container</em> (<span class="mono">.mp4, .mov, .mkv</span>) bundles video, audio, and subtitles.'
+                '<strong>Architecture &amp; Streaming:</strong> Format + compatible player; streaming plays via a <strong>memory buffer</strong> before full download finishes.',
+                '<strong>Lossless vs. Lossy:</strong> <em>Lossless</em> preserves exact data (e.g., coded repeated words) for editing; <em>Lossy</em> discards imperceptible detail for much higher compression ratios.',
+                '<strong>Spatial (JPEG) vs. Temporal (MPEG):</strong> <em>Spatial</em> removes redundancy inside one frame using pixel blocks; <em>Temporal</em> stores only changes from keyframes across frames (<strong>MPEG-4</strong> preferred, <strong>MPEG-7</strong> for content description).',
+                '<strong>Formats &amp; Modern Pairs:</strong> Chapter 6 formats: <span class="mono">AVI, QuickTime, MPEG, Div-X, WMV</span>. Modern delivery pairs <em>Codecs</em> (<span class="mono">H.264, H.265, AV1</span>) with <em>Containers</em> (<span class="mono">.mp4, .mov, .mkv</span>).'
               ],
               labTitle: 'Interactive Compression & Bitrate Simulator (1-Min 1080p)'
             },
             ar: {
               chapter: 'الفصل السادس (Ch 6)',
-              title: 'ضغط الفيديو والترميز (Codecs) والحاويات (Containers)',
+              title: 'معمارية الفيديو الرقمي والضغط والترميز (Codecs)',
               bullets: [
-                '<strong>مشكلة الفيديو الخام:</strong> فيديو 1080p غير مضغوط (30 FPS) يستهلك <strong>10.8 GB لكل دقيقة</strong>، لذلك الضغط ضروري للبث.',
-                '<strong>الضغط المكاني (Spatial) مقابل الزمني (Temporal):</strong> يضغط <em>Spatial</em> الإطار الواحد، بينما يخزن <em>Temporal</em> الفروقات بين الإطارات المتتالية (I, P, B frames).',
-                '<strong>Lossless مقابل Lossy:</strong> يحافظ Lossless على الجودة للمونتاج، بينما يقلص Lossy الحجم بمقدار 50×–100× للبث.',
-                '<strong>الفرق بين Codec و Container:</strong> يقوم <em>Codec</em> (<span class="mono">H.264, H.265, AV1</span>) بضغط الفيديو، بينما تجمع <em>Container</em> (<span class="mono">.mp4, .mov, .mkv</span>) الفيديو والصوت معاً.'
+                '<strong>المعمارية والبث التدريجي:</strong> صيغة ترميز + مشغّل متوافق؛ يبدأ البث عبر <strong>ذاكرة تخزين مؤقت (Memory Buffer)</strong> قبل اكتمال التحميل.',
+                '<strong>Lossless مقابل Lossy:</strong> يحفظ <em>Lossless</em> الصورة مطابقة تماماً للمونتاج، بينما يحذف <em>Lossy</em> تفاصيل غير ملحوظة لتحقيق نسب ضغط أعلى بكثير.',
+                '<strong>المكاني (JPEG) مقابل الزمني (MPEG):</strong> يضغط <em>Spatial</em> الإطار الواحد بكتل بكسلات، بينما يخزن <em>Temporal</em> الفروقات بين الإطارات المفتاحية (<strong>MPEG-4</strong> مفضّل، و <strong>MPEG-7</strong> لوصف المحتوى).',
+                '<strong>الصيغ والترميز:</strong> صيغ الفصل السادس: <span class="mono">AVI, QuickTime, MPEG, Div-X, WMV</span>. حديثاً يجمع <em>Container</em> (<span class="mono">.mp4, .mov, .mkv</span>) مسار <em>Codec</em> (<span class="mono">H.264, H.265, AV1</span>).'
               ],
               labTitle: 'محاكي ضغط الفيديو ومعدل النقل (1 دقيقة 1080p)'
             },
             renderLab: function(lang) {
               var isAr = lang === 'ar';
-              return '<div style="display:flex; flex-direction:column; gap:12px;">' +
+              return '<div style="display:flex; flex-direction:column; gap:11px;">' +
                 '<div class="lab-box">' +
                 '<div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:800; margin-bottom:6px;">' +
                 '<span>' + (isAr ? 'شدة الضغط:' : 'Compression Strength:') + '</span>' +
@@ -3585,6 +3780,10 @@
                 '</div>' +
                 '</div>' +
                 '</div>' +
+                '<div class="grid-2" style="font-size:11.5px; text-align:center;">' +
+                '<div class="lab-box" style="padding:8px;"><strong style="color:var(--accent-text);">Spatial (JPEG)</strong><div style="color:#475569;">' + (isAr ? 'داخل الإطار الواحد (Intra-frame)' : 'Within single frame (pixel blocks)') + '</div></div>' +
+                '<div class="lab-box" style="padding:8px;"><strong style="color:var(--accent-text);">Temporal (MPEG)</strong><div style="color:#475569;">' + (isAr ? 'بين الإطارات المتتالية (Keyframes)' : 'Differences across frames (I/P/B)') + '</div></div>' +
+                '</div>' +
                 '</div>';
             },
             initLab: function(lang) {
@@ -3593,7 +3792,7 @@
               src.width = 230; src.height = 145;
               var sctx = src.getContext('2d');
               var g = sctx.createLinearGradient(0, 0, 230, 145);
-              g.addColorStop(0, '#4F46E5'); g.addColorStop(1, '#0D9488');
+              g.addColorStop(0, '#7C3AED'); g.addColorStop(1, '#0D9488');
               sctx.fillStyle = g; sctx.fillRect(0, 0, 230, 145);
               sctx.fillStyle = '#F59E0B'; sctx.beginPath(); sctx.arc(60, 52, 24, 0, Math.PI * 2); sctx.fill();
               sctx.fillStyle = '#FFFFFF'; sctx.beginPath(); sctx.moveTo(105, 118); sctx.lineTo(155, 45); sctx.lineTo(205, 118); sctx.closePath(); sctx.fill();
@@ -3623,9 +3822,9 @@
 
                 if (lvl === 1) {
                   lblEl.textContent = 'Uncompressed Raw (Lossless)';
-                  szEl.textContent = '10,800 MB (10.8 GB)';
-                  brEl.textContent = '1,440 Mbps';
-                  msgEl.textContent = isAr ? 'جودة خام أصلية لكن الحجم ضخم جداً للبث.' : 'Bit-exact studio quality, far too large for web streaming.';
+                  szEl.textContent = '11,197 MB (11.2 GB)';
+                  brEl.textContent = '1,493.0 Mbps';
+                  msgEl.textContent = isAr ? 'جودة خام أصلية (1920×1080×3B×30fps×60s) لكن الحجم ضخم جداً للبث.' : 'Exact raw 1080p24-bit @30fps (186.6 MB/s), far too large for web streaming.';
                 } else if (lvl <= 4) {
                   lblEl.textContent = 'H.264 / H.265 (.MP4)';
                   szEl.textContent = Math.round(480 / lvl) + ' MB';
@@ -3642,28 +3841,174 @@
             }
           },
           {
-            id: '3.5',
+            id: '4.3',
+            en: {
+              chapter: 'Chapter 6',
+              title: 'File Size Factors, CD-ROM Optimization & Broadcast Standards',
+              bullets: [
+                '<strong>3 Raw File-Size Factors:</strong> <strong>Frame Rate</strong> (TV/movies 30 fps; 15 fps acceptable; &lt;15 fps jerky), <strong>Image Size</strong> (640×480 standard, 320×240 compact, HDTV 1920×1080p60), and <strong>Color Depth</strong> (&lt;256 colors looks poor).',
+                '<strong>Reduction Rule:</strong> Reduce <em>image size</em> and apply <em>compression</em> first — avoid dropping below 15 fps or 256 colors.',
+                '<strong>CD-ROM Optimization:</strong> Interleave audio &amp; video tracks, place keyframes every <strong>10–15 frames</strong>, keep the video window small, and use the <strong>Sorenson</strong> codec.',
+                '<strong>Broadcast Standards:</strong> <strong>NTSC</strong> (525 lines, 30 fps), <strong>PAL</strong> (625 lines, 25 fps), and <strong>SECAM</strong> (625 lines, 50 Hz — distinct color &amp; broadcast system).'
+              ],
+              labTitle: 'Live Raw Video Size Calculator & Broadcast Standards'
+            },
+            ar: {
+              chapter: 'الفصل السادس (Ch 6)',
+              title: 'عوامل حجم الملف وتحسين CD-ROM ومعايير البث',
+              bullets: [
+                '<strong>العوامل الثلاثة لحجم الفيديو:</strong> <strong>معدل الإطارات</strong> (30 fps قياسي، 15 fps مقبول، أقل من 15 يسبب تقطعاً)، <strong>أبعاد الصورة</strong> (640×480، 320×240، HDTV 1920×1080p60)، و<strong>عمق الألوان</strong> (أقل من 256 لوناً يضعف الجودة).',
+                '<strong>قاعدة تقليص الحجم:</strong> صغّر <em>أبعاد الصورة</em> واستخدم <em>الضغط</em> أولاً بدلاً من خفض الإطارات تحت 15 أو الألوان تحت 256.',
+                '<strong>تحسين أقراص CD-ROM:</strong> دمج الصوت مع الفيديو (Interleaving)، إطار مفتاحي كل <strong>10–15 إطاراً</strong>، نافذة فيديو صغيرة، وترميز <strong>Sorenson</strong>.',
+                '<strong>معايير البث التلفزيوني:</strong> <strong>NTSC</strong> (525 خطاً، 30 fps)، <strong>PAL</strong> (625 خطاً، 25 fps)، و <strong>SECAM</strong> (625 خطاً، 50 Hz — نظام ألوان وبث مختلف).'
+              ],
+              labTitle: 'حاسبة حجم الفيديو الخام الحية ومعايير البث العالمية'
+            },
+            renderLab: function(lang) {
+              var isAr = lang === 'ar';
+              return '<div style="display:flex; flex-direction:column; gap:10px;">' +
+                '<div class="lab-box" style="display:flex; flex-direction:column; gap:8px;">' +
+                '<div>' +
+                '<div style="font-size:11.5px; font-weight:800; margin-bottom:4px;">' + (isAr ? 'أبعاد الصورة (Image Size):' : 'Image Size (Resolution):') + '</div>' +
+                '<div class="grid-4">' +
+                [['320x240','320×240'],['640x480','640×480'],['1280x720','1280×720'],['1920x1080','1920×1080']].map(function(r) {
+                  return '<button type="button" class="btn-chip ' + (r[0] === '640x480' ? 'active' : '') + ' mono" id="vs-res-' + r[0] + '" onclick="setVidStdRes(\'' + r[0] + '\')" style="font-size:11px; padding:6px 4px;">' + r[1] + '</button>';
+                }).join('') +
+                '</div>' +
+                '</div>' +
+                '<div>' +
+                '<div style="font-size:11.5px; font-weight:800; margin-bottom:4px;">' + (isAr ? 'معدل الإطارات (Frame Rate):' : 'Frame Rate (FPS):') + '</div>' +
+                '<div class="grid-5">' +
+                [10, 15, 25, 30, 60].map(function(f) {
+                  return '<button type="button" class="btn-chip ' + (f === 30 ? 'active' : '') + ' mono" id="vs-fps-' + f + '" onclick="setVidStdFps(' + f + ')" style="font-size:11px; padding:6px 4px;">' + f + ' fps</button>';
+                }).join('') +
+                '</div>' +
+                '</div>' +
+                '<div>' +
+                '<div style="font-size:11.5px; font-weight:800; margin-bottom:4px;">' + (isAr ? 'عمق الألوان (Color Depth):' : 'Color Depth:') + '</div>' +
+                '<div class="grid-4">' +
+                [[4,'4-bit (16)'],[8,'8-bit (256)'],[16,'16-bit'],[24,'24-bit']].map(function(d) {
+                  return '<button type="button" class="btn-chip ' + (d[0] === 24 ? 'active' : '') + ' mono" id="vs-bpp-' + d[0] + '" onclick="setVidStdBpp(' + d[0] + ')" style="font-size:10.5px; padding:6px 3px;">' + d[1] + '</button>';
+                }).join('') +
+                '</div>' +
+                '</div>' +
+                '</div>' +
+                '<div class="grid-3" style="font-size:11.5px; text-align:center;">' +
+                '<div class="lab-box" style="padding:8px;"><div style="color:#64748B;">' + (isAr ? 'المعدل / ثانية' : 'Data Rate / sec') + '</div><strong id="vs-rate" class="mono" style="font-size:13.5px; color:var(--accent-text);">27.6 MB/s</strong></div>' +
+                '<div class="lab-box" style="padding:8px;"><div style="color:#64748B;">' + (isAr ? 'حجم دقيقة خام' : '1-Min Raw Size') + '</div><strong id="vs-min" class="mono" style="font-size:13.5px; color:var(--accent-text);">1.66 GB</strong></div>' +
+                '<div class="lab-box" style="padding:8px;"><div style="color:#64748B;">' + (isAr ? 'معدل البت' : 'Raw Bitrate') + '</div><strong id="vs-mbps" class="mono" style="font-size:13.5px; color:var(--accent-text);">221.2 Mbps</strong></div>' +
+                '</div>' +
+                '<div id="vs-warn" style="border-radius:9px; padding:7px 10px; font-size:11.8px; font-weight:700; text-align:center;"></div>' +
+                '<div class="grid-3" style="font-size:11.5px; text-align:center;">' +
+                '<div class="lab-box" style="padding:7px;"><strong>NTSC</strong><div>525 lines • 30 fps</div></div>' +
+                '<div class="lab-box" style="padding:7px;"><strong>PAL</strong><div>625 lines • 25 fps</div></div>' +
+                '<div class="lab-box" style="padding:7px;"><strong>SECAM</strong><div>625 lines • 50 Hz</div></div>' +
+                '</div>' +
+                '</div>';
+            },
+            initLab: function(lang) {
+              var isAr = lang === 'ar';
+              var state = { res: '640x480', fps: 30, bpp: 24 };
+              var resMap = {
+                '320x240': [320, 240],
+                '640x480': [640, 480],
+                '1280x720': [1280, 720],
+                '1920x1080': [1920, 1080]
+              };
+              function renderVidStd() {
+                Object.keys(resMap).forEach(function(k) {
+                  var b = document.getElementById('vs-res-' + k);
+                  if (b) b.className = (k === state.res ? 'btn-chip active mono' : 'btn-chip mono');
+                });
+                [10, 15, 25, 30, 60].forEach(function(f) {
+                  var b = document.getElementById('vs-fps-' + f);
+                  if (b) b.className = (f === state.fps ? 'btn-chip active mono' : 'btn-chip mono');
+                });
+                [4, 8, 16, 24].forEach(function(d) {
+                  var b = document.getElementById('vs-bpp-' + d);
+                  if (b) b.className = (d === state.bpp ? 'btn-chip active mono' : 'btn-chip mono');
+                });
+                var dims = resMap[state.res] || [640, 480];
+                var bytesPerSec = dims[0] * dims[1] * (state.bpp / 8) * state.fps;
+                var mbPerSec = bytesPerSec / 1e6;
+                var mbPerMin = mbPerSec * 60;
+                var mbps = (bytesPerSec * 8) / 1e6;
+
+                var rEl = document.getElementById('vs-rate');
+                var mEl = document.getElementById('vs-min');
+                var bEl = document.getElementById('vs-mbps');
+                var wEl = document.getElementById('vs-warn');
+                if (rEl) rEl.textContent = mbPerSec.toFixed(1) + ' MB/s';
+                if (mEl) mEl.textContent = mbPerMin >= 1000 ? (mbPerMin / 1000).toFixed(2) + ' GB' : Math.round(mbPerMin) + ' MB';
+                if (bEl) bEl.textContent = mbps.toFixed(1) + ' Mbps';
+
+                if (wEl) {
+                  var issues = [];
+                  if (state.fps < 15) issues.push(isAr ? 'أقل من 15 fps يسبب تقطعاً مزعجاً!' : 'Below 15 fps causes distracting jerkiness!');
+                  if (state.bpp < 8) issues.push(isAr ? 'أقل من 256 لوناً (8-bit) يُضعف جودة الصورة!' : 'Below 256 colors (8-bit) produces poor quality!');
+                  if (issues.length) {
+                    wEl.style.background = '#FEF2F2';
+                    wEl.style.border = '1px solid #FECACA';
+                    wEl.style.color = '#991B1B';
+                    wEl.textContent = '⚠ ' + issues.join(' • ');
+                  } else {
+                    wEl.style.background = '#F5F3FF';
+                    wEl.style.border = '1px solid #DDD6FE';
+                    wEl.style.color = '#5B21B6';
+                    wEl.textContent = isAr
+                      ? '✓ إعدادات مقبولة وفق Ch 6 — يُنصح بتصغير الأبعاد أو الضغط بدلاً من خفض FPS أو الألوان.'
+                      : '✓ Acceptable Ch 6 threshold — shrink resolution or compress rather than cutting FPS/colors.';
+                  }
+                }
+              }
+              window.getVidStdState = function() {
+                return { res: state.res, fps: state.fps, bpp: state.bpp };
+              };
+              window.applyVidStdState = function(st) {
+                if (!st || typeof st !== 'object') return;
+                if (resMap[st.res]) state.res = st.res;
+                if ([10, 15, 25, 30, 60].indexOf(st.fps) !== -1) state.fps = st.fps;
+                if ([4, 8, 16, 24].indexOf(st.bpp) !== -1) state.bpp = st.bpp;
+                renderVidStd();
+              };
+              window.setVidStdRes = function(r) {
+                window.applyVidStdState({ res: r, fps: state.fps, bpp: state.bpp });
+                if (!isApplyingRemote && typeof emitActionState === 'function') emitActionState('vidStd', window.getVidStdState());
+              };
+              window.setVidStdFps = function(f) {
+                window.applyVidStdState({ res: state.res, fps: f, bpp: state.bpp });
+                if (!isApplyingRemote && typeof emitActionState === 'function') emitActionState('vidStd', window.getVidStdState());
+              };
+              window.setVidStdBpp = function(d) {
+                window.applyVidStdState({ res: state.res, fps: state.fps, bpp: d });
+                if (!isApplyingRemote && typeof emitActionState === 'function') emitActionState('vidStd', window.getVidStdState());
+              };
+              renderVidStd();
+            }
+          },
+          {
+            id: '4.4',
             en: {
               chapter: 'Chapter 6 & All Chapters',
-              title: 'End-to-End Video Production & 6-Chapter Integration',
+              title: 'Shooting, Editing, Special Effects & 6-Chapter Integration',
               bullets: [
-                '<strong>1. Pre-Production:</strong> Scriptwriting, Storyboarding, shot lists, location scouting, and resource scheduling.',
-                '<strong>2. Production:</strong> Camera framing (Rule of Thirds), 3-point lighting (Key, Fill, Back light), and clean directional audio recording.',
-                '<strong>3. Post-Production:</strong> Non-Linear Editing (NLE), titles, motion graphics, color grading, audio mixing, and H.264/MP4 export.',
-                '<strong>Full Course Synthesis:</strong> Every professional business presentation unites Text (Ch 2), Graphics (Ch 3), Audio (Ch 4), Animation (Ch 5), and Video (Ch 6).'
+                '<strong>Shooting Tips:</strong> Import at <strong>highest resolution &amp; least compression</strong> (compress later); steady platform; good, even lighting; avoid wide panoramic shots &amp; camera motion for small Web/CD-ROM windows.',
+                '<strong>Linear vs. Non-Linear Editing:</strong> <em>Linear</em> plays end-to-end (tape-to-tape master); <em>Non-Linear (NLE)</em> edits disk-based digital clips via an on-screen map of splices, effects, transitions &amp; sound.',
+                '<strong>Special Effects:</strong> <em>Transitions</em> (fade, wipe, splatters, scrolling, stipple), <em>Superimposing</em> (<strong>Blue / Green Screen</strong>), and <em>Filters</em> (lens flares, emboss, tint, pan, twist, zoom — keyframed over time).',
+                '<strong>Full Course Synthesis:</strong> Unites Text (Ch 2), Graphics (Ch 3), Audio (Ch 4), Animation (Ch 5), and Video (Ch 6) into one cohesive business deliverable.'
               ],
-              labTitle: 'Interactive 6-Chapter Course Integration Matrix'
+              labTitle: 'Editing Modes, Special Effects & 6-Chapter Matrix'
             },
             ar: {
               chapter: 'الفصل السادس وكل الفصول (Ch 6 & All)',
-              title: 'مراحل إنتاج الفيديو الثلاث والتكامل الشامل للفصول الستة',
+              title: 'التصوير والمونتاج والمؤثرات والتكامل الشامل للفصول الستة',
               bullets: [
-                '<strong>1. ما قبل الإنتاج (Pre-Production):</strong> كتابة السيناريو، رسم القصة المصورة (Storyboard)، وتجهيز جدول التصوير.',
-                '<strong>2. الإنتاج والتصوير (Production):</strong> تأطير الكاميرا (قاعدة الأثلاث)، الإضاءة ثلاثية النقاط، وتسجيل صوت نقي.',
-                '<strong>3. ما بعد الإنتاج (Post-Production):</strong> المونتاج غير الخطي (NLE)، العناوين والرسوم المتحركة، تصحيح الألوان، والتصدير MP4.',
+                '<strong>نصائح التصوير:</strong> استورد بأعلى دقة وأقل ضغط (واضغط لاحقاً)؛ منصة تصوير ثابتة؛ إضاءة متوازنة؛ وتجنب اللقطات البانورامية وحركة الكاميرا السريعة للنوافذ الصغيرة.',
+                '<strong>المونتاج الخطي مقابل غير الخطي:</strong> <em>Linear</em> يعرض من البداية للنهاية (شريط لشريط)؛ <em>Non-Linear (NLE)</em> يعتمد على القرص الصلب وخريطة زمنية مرئية للقص والمؤثرات والصوت.',
+                '<strong>المؤثرات الخاصة:</strong> <em>الانتقالات</em> (Fade, Wipe, Scrolling, Stipple)، <em>الدمج اللوني Superimposing</em> (<strong>Blue / Green Screen</strong>)، و<em>الفلاتر</em> (Lens flare, Emboss, Tint, Pan, Twist, Zoom).',
                 '<strong>التكامل الشامل للمقرر:</strong> يجمع المنتج النهائي النصوص (Ch 2)، الرسومات (Ch 3)، الصوت (Ch 4)، الأنيميشن (Ch 5)، والفيديو (Ch 6).'
               ],
-              labTitle: 'مصفوفة تكامل فصول المادة الستة'
+              labTitle: 'المونتاج والمؤثرات الخاصة ومصفوفة تكامل فصول المادة الستة'
             },
             renderLab: function(lang) {
               var isAr = lang === 'ar';
@@ -3675,23 +4020,27 @@
                 { ch: 'Ch 5', title: isAr ? 'الأنيميشن' : 'Animation' },
                 { ch: 'Ch 6', title: isAr ? 'الفيديو' : 'Video' }
               ];
-              return '<div style="display:flex; flex-direction:column; gap:12px;">' +
-                '<div class="grid-3">' +
-                '<div class="lab-box"><strong>1. Pre-Production</strong><div style="font-size:12px; color:#475569;">' + (isAr ? 'السيناريو والقصة المصورة' : 'Script, Storyboard &amp; Plan') + '</div></div>' +
-                '<div class="lab-box"><strong>2. Production</strong><div style="font-size:12px; color:#475569;">' + (isAr ? 'التصوير، الإضاءة، والصوت' : 'Camera, 3-Point Light &amp; Mic') + '</div></div>' +
-                '<div class="lab-box"><strong>3. Post-Production</strong><div style="font-size:12px; color:#475569;">' + (isAr ? 'المونتاج NLE والتصدير MP4' : 'NLE Editing, Mixing &amp; Export') + '</div></div>' +
+              return '<div style="display:flex; flex-direction:column; gap:10px;">' +
+                '<div class="grid-2">' +
+                '<div class="lab-box" style="padding:10px;"><strong>' + (isAr ? 'خطي (Linear)' : 'Linear Editing') + '</strong><div style="font-size:11.8px; color:#475569; margin-top:2px;">' + (isAr ? 'أشرطة فيديو متتابعة من البداية للنهاية' : 'Tape-to-tape, plays end-to-end sequentially') + '</div></div>' +
+                '<div class="lab-box" style="padding:10px; border-color:var(--accent-border);"><strong>' + (isAr ? 'غير خطي (Non-Linear / NLE)' : 'Non-Linear (NLE)') + '</strong><div style="font-size:11.8px; color:#475569; margin-top:2px;">' + (isAr ? 'على القرص الصلب مع خريطة زمنية مرنة' : 'Disk-based timeline map for edits &amp; tracks') + '</div></div>' +
+                '</div>' +
+                '<div class="grid-3" style="font-size:11.2px; text-align:center;">' +
+                '<div class="lab-box" style="padding:7px;"><strong style="color:var(--accent-text);">Transitions</strong><div style="color:#475569;">Fade • Wipe • Stipple</div></div>' +
+                '<div class="lab-box" style="padding:7px;"><strong style="color:var(--accent-text);">Superimposing</strong><div style="color:#475569;">Blue / Green Screen</div></div>' +
+                '<div class="lab-box" style="padding:7px;"><strong style="color:var(--accent-text);">Effect Filters</strong><div style="color:#475569;">Flare • Emboss • Zoom</div></div>' +
                 '</div>' +
                 '<div class="lab-box">' +
-                '<div style="font-size:12.5px; font-weight:800; margin-bottom:8px;">' + (isAr ? 'انقر على أي فصل لرؤية دوره في المنتج النهائي:' : 'Click any chapter to inspect its role in the final deliverable:') + '</div>' +
+                '<div style="font-size:12px; font-weight:800; margin-bottom:7px;">' + (isAr ? 'انقر على أي فصل لرؤية دوره في المنتج النهائي:' : 'Click any chapter to inspect its role in the final deliverable:') + '</div>' +
                 '<div class="grid-6" style="margin-bottom:8px;">' +
                 chapters.map(function(c, i) {
-                  return '<button type="button" class="btn-chip ' + (i === 0 ? 'active' : '') + '" id="syn-b-' + i + '" onclick="selectSynthesisChapter(' + i + ')" style="text-align:center; padding:8px 4px;">' +
+                  return '<button type="button" class="btn-chip ' + (i === 0 ? 'active' : '') + '" id="syn-b-' + i + '" onclick="selectSynthesisChapter(' + i + ')" style="text-align:center; padding:7px 4px;">' +
                     '<div class="mono" style="font-size:10px;">' + c.ch + '</div>' +
-                    '<div>' + c.title + '</div>' +
+                    '<div style="font-size:11px;">' + c.title + '</div>' +
                     '</button>';
                 }).join('') +
                 '</div>' +
-                '<div id="syn-detail" style="background:#FFFFFF; border:1px solid var(--accent-border); border-radius:9px; padding:10px; font-size:13px;">' +
+                '<div id="syn-detail" style="background:#FFFFFF; border:1px solid var(--accent-border); border-radius:9px; padding:9px; font-size:12.5px;">' +
                 (isAr
                   ? '<strong>الفصل 1 (الأساسيات):</strong> يحدد أهداف العمل، الجمهور المستهدف، البنية التفاعلية غير الخطية، وخطة الإنتاج.'
                   : '<strong>Chapter 1 (Foundations):</strong> Defines business objectives, audience, non-linear interactive structure, and production budget.') +
@@ -3706,15 +4055,15 @@
                 '<strong>الفصل 2 (النصوص):</strong> يوفر عناوين Sans-Serif واضحة، أزرار تنقل تفاعلية، وترجمة نصية بترميز Unicode UTF-8.',
                 '<strong>الفصل 3 (الرسومات):</strong> يزود العرض بشعارات Vector عالية الحدة، صور RGB، ومجسمات 3D.',
                 '<strong>الفصل 4 (الصوت):</strong> يقدم تعليقاً صوتياً نقياً (44.1/48 kHz)، مؤثرات تفاعلية، وموسيقى MIDI خفيفة الحجم.',
-                '<strong>الفصل 5 (الأنيميشن):</strong> يضيف انتقالات Keyframe سلسة، نصوصاً متحركة، وحركة منتجات بمعدل 24/60 FPS.',
-                '<strong>الفصل 6 (الفيديو):</strong> يجمع كافة العناصر في فيديو 16:9 1080p مضغوط بمعيار H.264/MP4 للبث العالمي.'
+                '<strong>الفصل 5 (الأنيميشن):</strong> يضيف انتقالات Keyframe سلسة، مبادئ ديزني الـ 12، وصيغاً خفيفة للويب مثل GIF89a.',
+                '<strong>الفصل 6 (الفيديو):</strong> يجمع كل العناصر في فيديو رقمي مضغوط (Spatial/Temporal) بمعايير البث ومونتاج NLE.'
               ] : [
                 '<strong>Chapter 1 (Foundations):</strong> Defines business objectives, audience, non-linear interactive structure, and production budget.',
                 '<strong>Chapter 2 (Text &amp; UI):</strong> Supplies clean Sans-Serif headings, interactive hypermedia anchors, and Unicode UTF-8 subtitles.',
                 '<strong>Chapter 3 (Graphics):</strong> Provides resolution-independent Vector brand logos, RGB product photos, and 3D renders.',
                 '<strong>Chapter 4 (Audio):</strong> Delivers crisp 44.1/48 kHz voiceovers, tactile UI sound alerts, and compact MIDI background cues.',
-                '<strong>Chapter 5 (Animation):</strong> Drives eased Keyframe transitions, kinetic typography, and 24/60 FPS product motion.',
-                '<strong>Chapter 6 (Video):</strong> Unites all streams in 16:9 1080p progressive video encoded with H.264/MP4 for global delivery.'
+                '<strong>Chapter 5 (Animation):</strong> Drives eased Keyframe transitions, Disney\'s 12 principles, and Web-ready formats like GIF89a.',
+                '<strong>Chapter 6 (Video):</strong> Unites all streams in compressed digital video (Spatial/Temporal) edited non-linearly with special effects.'
               ];
               var activeSynIdx = 0;
               function renderSyn(idx) {
@@ -3959,7 +4308,7 @@
             "Wrap up Part 2 with Chapter 4's practical checklist before adding sound to a business project: check format compatibility and user playback hardware, define sound type and function (1. Content/information, 2. Background music, 3. Ambience), and weigh pros (attention, interest, direct message) vs. cons (easily overused, needs good gear, less memorable than visuals)."
           ],
           "demoCue": "Play a short 3–4 note melody across C4 → E4 → G4 → C5 and point to the 'NOTE_ON ... | 3 Bytes' live readout! Contrast that 3-byte packet with the 10.09 MB/min WAV file from Slide 2.4.",
-          "transition": "That wraps up Part 2 on Graphics and Audio! Now Presenter 3 brings our still graphics and sound to life across time using Animation and Video in Chapters 5 and 6!"
+          "transition": "That wraps up Part 2 on Graphics and Audio! Now Presenter 3 brings our still graphics to life across time using Animation in Chapter 5!"
         },
         "ar": {
           "pace": "~3–4 دقائق (نهاية القسم 2 — التسليم)",
@@ -3969,117 +4318,175 @@
             "واختتم الفصل الرابع بـ 4 اعتبارات قبل إضافة الصوت للمشروع: توافق الصيغ، قدرات جهاز المستخدم، تحديد نوع الصوت ووظيفته (محتوى/معلومات، موسيقى خلفية، أجواء محيطة Ambience)، والموازنة بين مزايا الصوت وعيوبه مثل المبالغة في استخدامه."
           ],
           "demoCue": "اعزف 4 نغمات متتالية (C4 → E4 → G4 → C5) وأشر إلى عبارة 'NOTE_ON | 3 Bytes' لتقارنها بملف الـ 10 MB في الشريحة السابقة!",
-          "transition": "هكذا نختتم القسم الثاني (الصور والصوتيات). والآن مع زميلي في القسم الثالث لنرى كيف ندبّ الحياة في الصور عبر الحركة والفيديو في الفصلين 5 و 6!"
+          "transition": "هكذا نختتم القسم الثاني (الصور والصوتيات). والآن مع زميلي في القسم الثالث لنرى كيف ندبّ الحياة في الصور عبر الأنيميشن في الفصل الخامس!"
         }
       },
       "3.1": {
         "en": {
-          "pace": "~3–4 min (Part 3: 15–20 min)",
+          "pace": "~2–2.5 min (Part 3: max 10 min)",
           "script": [
-            "Welcome to Part 3: Animation and Video (Chapters 5 and 6). Chapter 5 defines animation as 'the act of making something come alive' — an object moving across, into, or out of the screen. In business multimedia, animation serves four core purposes: artistic expression, storytelling, displaying data (scientific visualization), and instructional training.",
-            "How does a series of flat drawings look alive? Two phenomena work together: Persistence of Vision (a biological phenomenon where the eye's retina holds an image for a fraction of a second) and the Phi Phenomenon (a psychological phenomenon where our brain bridges rapidly changing static images into smooth continuous motion).",
-            "That brings us to Frame Rate (Frames Per Second, or FPS) and Animation Space. Chapter 5 notes three spaces: 2-D space (simple, flat), 2-1/2D space (illusion of depth via shadows, highlights, and forced perspective on a 2D plane), and 3-D space (realistic modeled worlds). Higher FPS means smoother motion — 12 FPS traditional cel, 24 FPS cinema, 30 FPS TV broadcast, 60 FPS smooth UI — at the cost of extra rendering time and bigger files."
+            "Welcome to Part 3: Animation (Chapter 5). Animation is defined as 'the act of making something come alive' — an object moving across, into, or out of the screen, giving the project its visual and aesthetic dimension.",
+            "Two phenomena create the illusion of motion: Persistence of Vision (biological — the retina briefly retains an image) and the Phi Phenomenon (psychological — the brain bridges rapidly changing still images into continuous movement). Chapter 5 highlights four uses: artistic, storytelling, displaying data (scientific visualization), and instructional purposes.",
+            "Animation lives in three spaces: 2-D (simple and flat), 2-1/2D (illusion of depth through shadows, highlights, and forced perspective), and 3-D (complex, realistic worlds). Compare 5, 12, 24, and 60 FPS live — higher FPS smooths motion but increases rendering work and file size."
           ],
-          "demoCue": "Click 5 FPS first so students visibly feel the jerky stepping! Jump to 12 FPS, then 24 FPS (cinema standard), and finally 60 FPS (butter-smooth) — ask which rate feels most natural vs. sharpest.",
-          "transition": "Now that we know how fast frames must play, how do animators actually create all those intermediate frames without burning out?"
+          "demoCue": "Click 5 FPS first to show visible chopping, then 12 FPS, 24 FPS (cinema), and 60 FPS (smooth UI). Point to the 2-D / 2-1/2D / 3-D space cards underneath.",
+          "transition": "Now that we know how the eye perceives motion, what are the 12 classic rules that make animation look truly natural?"
         },
         "ar": {
-          "pace": "~3–4 دقائق (القسم 3: 15–20 دقيقة)",
+          "pace": "~2–2.5 دقيقة (القسم 3: بحد أقصى 10 دقائق)",
           "script": [
-            "أهلاً بكم في القسم الثالث: الأنيميشن والفيديو (الفصلين 5 و 6). يعرّف الفصل الخامس الرسوم المتحركة بأنها 'بث الحياة في الأشياء' — حركة عنصر عبر الشاشة أو إليها أو خارجها. وتخدم 4 أغراض رئيسية: فنية، قصصية، عرض البيانات (التصور العلمي)، والتعليم والتدريب.",
-            "كيف تتحول صور ثابتة إلى حركة متصلة؟ بفضل ظاهرتين متكاملتين: ثبات الرؤية (Persistence of Vision — ظاهرة بيولوجية تحتفظ فيها الشبكية بالصورة للحظة)، وظاهرة فاي (Phi Phenomenon — ظاهرة نفسية يربط فيها الدماغ الصور المتتابعة كحركة انسيابية).",
-            "يوضح الفصل الخامس أيضاً ثلاثة فضاءات للحركة: 2-D (مسطحة)، و 2-1/2D (وهم بالعمق عبر الظلال والإضاءة والمنظور)، و 3-D (مجسمة واقعية). وتؤثر سرعة الإطارات (FPS) مباشرة على النعومة وحجم الملف: 12 للكرتون التقليدي، 24 للسينما، 30 للتلفزيون، و 60 للواجهات السلسة."
+            "أهلاً بكم في القسم الثالث المخصّص للفصل الخامس: الأنيميشن فقط. يعرّفه الفصل الخامس بأنه «بث الحياة في الأشياء» — أي حركة عنصر عبر الشاشة أو إليها أو خارجها، وهو يمثل الجانب البصري والجمالي للمشروع.",
+            "تحدث خدعة الحركة بفضل ظاهرتين: ثبات الرؤية (بيولوجية — الشبكية تحتفظ بالصورة للحظة) وظاهرة فاي (نفسية — الدماغ يربط الصور المتتابعة كحركة متصلة). ويذكر الفصل أربعة استخدامات: الفنية، سرد القصص، عرض البيانات، والتعليم.",
+            "توجد ثلاثة فضاءات للحركة: 2-D (مسطحة وبسيطة)، 2-1/2D (وهم عمق بالظلال والإضاءة والمنظور)، و 3-D (واقعية ومعقدة). وكلما رفعنا معدل FPS زادت السلاسة وزاد حجم الملف."
           ],
-          "demoCue": "انقر أولاً على 5 FPS ليشاهد الطلاب التقطع الواضح! ثم انتقل إلى 12 FPS ثم 24 FPS ثم 60 FPS وأشر إلى سلاسة الدائرة.",
-          "transition": "بعد أن عرفنا سرعة الإطارات المطلوبة، كيف ينتج المصممون كل تلك الإطارات البينية ويطبقون قواعد الحركة الاحترافية؟"
+          "demoCue": "انقر على 5 FPS أولاً ليرى الطلاب التقطع، ثم 12 و 24 و 60 FPS، وأشر إلى بطاقات 2-D و 2-1/2D و 3-D بالأسفل.",
+          "transition": "بعد أن فهمنا كيف تدرك العين الحركة، ما هي القواعد الـ 12 التي تجعل الحركة تبدو طبيعية ومقنعة؟"
         }
       },
       "3.2": {
         "en": {
-          "pace": "~3–4 min",
+          "pace": "~2.5 min",
           "script": [
-            "Slide 3.2 packs three core Chapter 5 topics: Animation Techniques, Computer Animation levels, and Disney's 12 Basic Principles. Traditional Cel Animation uses clear celluloid sheets starting from Keyframes (first & last frame of an action), filling in between with Tweening, followed by the Pencil Test. Path Animation moves an object along a predetermined curve without changing its shape.",
-            "Computer animation automates much of that tweening and adds Kinematics (study of jointed structures), Inverse Kinematics (linking objects with joint limits), and Morphing (transforming one image into another). Chapter 5 groups computer animation into three levels: Basic (wipes, dissolves, moving logos), Intermediate (cel & special effects), and Advanced (3D films like Toy Story and A Bug's Life — note Pixar's 14-step Monsters, Inc. pipeline: story pitch, treatment, storyboards, scratch voices, reels, color scripts, sculpting + 'avars' like Woody's 100 facial hinges, set dressing, layout, animating, shading, lighting, Renderfarm taking 6–90 hours per 1/24-sec frame, and final editorial!).",
-            "Also note Chapter 5's animation file formats: .dir/.dcr (Director), .fli/.flc (AnimatorPro), .max (3D Studio Max), .pics, .fla/.swf (Flash), and GIF89a (multiple frames in one Web GIF, built with GIFmation or ULead GIF Animator). Click through the 12 principles — especially Timing, Secondary Action, Follow Through, Ease In/Out, Arcs, Anticipation, and Squash & Stretch!"
+            "Slide 3.2 focuses exclusively on Disney's 12 Basic Principles of Animation in the exact Chapter 5 order: 1. Timing, 2. Secondary Action, 3. Follow Through & Overlapping Action, 4. Straight Ahead & Pose-to-Pose, 5. Staging, 6. Appeal, 7. Solid Drawing, 8. Ease In & Out, 9. Arcs, 10. Anticipation, 11. Squash & Stretch, and 12. Exaggeration.",
+            "Group them mentally as you speak: Timing, Ease In/Out, and Arcs drive smooth natural flow; Anticipation, Squash & Stretch, and Follow Through convey physics and weight; Staging, Secondary Action, and Straight Ahead vs. Pose-to-Pose keep workflow and storytelling clear; Solid Drawing, Appeal, and Exaggeration bring characters alive."
           ],
-          "demoCue": "Drag the Tweening scrubber slowly from 0% to 100% — watch the orange cube stretch in mid-motion (Squash & Stretch!) between the grey keyframes. Then click 3–4 of the 12 Principles buttons (e.g., Anticipation, Arcs, Ease In & Out).",
-          "transition": "Animation creates synthetic motion — now Chapter 6 captures real-world moving images through Digital Video and Broadcast Standards."
+          "demoCue": "Click 4–5 key buttons (e.g., #1 Timing, #3 Follow Through, #9 Arcs, #10 Anticipation, #11 Squash & Stretch) while giving a quick real-world example like jumping or waving hair.",
+          "transition": "Knowing those 12 principles is half the story — next in Slide 3.3, how do animators actually build frames manually and on computers?"
         },
         "ar": {
-          "pace": "~3–4 دقائق",
+          "pace": "~2.5 دقيقة",
           "script": [
-            "تجمع الشريحة 3.2 ثلاث ركائز من الفصل الخامس: تقنيات التحريك، مستويات الأنيميشن الحاسوبي، ومبادئ ديزني الـ 12. في Cel Animation تُستخدم أوراق السليلويد الشفافة بدءاً من الإطارات المفتاحية (Keyframes)، ثم توليد الإطارات البينية (Tweening)، يليها اختبار القلم (Pencil Test). أما Path Animation فيحرك العنصر على مسار محدد مسبقاً.",
-            "ويضيف التحريك الحاسوبي Kinematics و Inverse Kinematics (ربط المفاصل بحدود حركة) و Morphing (تحويل صورة لأخرى). ويصنف الفصل الخامس المستويات إلى: أساسي (انتقالات وشعارات)، متوسط (Cel ومؤثرات)، ومتقدم (3D مثل Toy Story و Monsters, Inc. بخطوات Pixar الـ 14: القصة، Treatment، Storyboard، أصوات Scratch، Reels، Color Scripts، النمذجة مع Avars مثل 100 مفصل بوجه Woody، الإضاءة، التظليل، Renderfarm بـ 6–90 ساعة لكل إطار 1/24 ثانية!).",
-            "اذكر أيضاً صيغ ملفات الأنيميشن: .dir/.dcr و .fli/.flc و .max و .pics و .fla/.swf و GIF89a (عدة إطارات بملف GIF واحد للويب)، مع نصائح النجاح: الاستخدام باعتدال، الأجهزة القوية، وضغط الملفات للويب."
+            "تُفرد الشريحة 3.2 لمبادئ ديزني الـ 12 بترتيب الفصل الخامس الدقيق: 1. التوقيت، 2. الحركة الثانوية، 3. الاستمرارية وتداخل الحركة، 4. المتتابعة مقابل Pose-to-Pose، 5. التمهيد وتوجيه المشهد، 6. الجاذبية، 7. الرسم الصلب، 8. التسارع والتباطؤ، 9. الأقواس، 10. الاستباق، 11. الضغط والتمدد، و 12. المبالغة.",
+            "جمّعها ذهنياً أثناء الشرح: التوقيت والتسارع والأقواس لضبط انسيابية الحركة؛ الاستباق والضغط والتمدد والاستمرارية للوزن والفيزياء؛ Staging والحركة الثانوية وطريقة الرسم للوضوح؛ والرسم الصلب والجاذبية والمبالغة لقوة الشخصية."
           ],
-          "demoCue": "اسحب شريط Tweening من 0% إلى 100% ليلاحظ الطلاب تمدد المكعب (Squash & Stretch) بين الإطارين المفتاحيين. ثم انقر على 3–4 أزرار من مبادئ الأنيميشن الـ 12 لعرض شرحها بالعربية!",
-          "transition": "الأنيميشن يصنع حركة مصطنعة؛ الآن ننتقل إلى الفصل السادس لالتقاط الواقع عبر الفيديو الرقمي ومعايير البث."
+          "demoCue": "انقر على 4–5 مبادئ أساسية مثل Timing و Follow Through و Arcs و Anticipation و Squash & Stretch وأعطِ مثالاً سريعاً (مثل القفز أو حركة الشعر).",
+          "transition": "فهم هذه المبادئ يمهد للسؤال التالي في 3.3: كيف ينفّذ المحرّكون الإطارات عملياً يدوياً وعلى الحاسوب؟"
         }
       },
       "3.3": {
         "en": {
-          "pace": "~3–4 min",
+          "pace": "~2.5 min",
           "script": [
-            "Chapter 6 emphasizes that video places the highest performance demand on any computer, memory, and storage system. Inside a camera, a CCD (Charge-Coupled Device) turns reflected light into electronic signals with three color channels plus synchronization (sync) pulses.",
-            "Before digital video took over, Analog Composite Video combined brightness, color, and sync into one voltage wave — causing color blending, low clarity, generation loss when copying tapes, and restricted NTSC colors where vibrant RGB monitor colors can become 'illegal' on TV! Digital video eliminates that degradation using ADC/DAC conversion and video capture cards (remember new analog tapes should be fast-forwarded to the end and rewound for even tension).",
-            "Highlight Scan Modes & Broadcast Standards: Interlaced video (1080i) sweeps odd scan lines then even lines in two passes (requiring a de-interlacing filter for still grabs); Progressive (1080p) draws every line at once for crisp motion. Globally: NTSC = 525 lines, 29.97/30 fps (North America/Japan); PAL = 625 lines, 25 fps (Europe/Middle East — including Jordan!); and SECAM = 625 lines, 50 Hz (France/Eastern Europe). And aspect ratios evolved from 4:3 CRT to 16:9 widescreen to 9:16 vertical phone video."
+            "Chapter 5 covers three main animation methods: Cel Animation, Path Animation, and Computer Animation. In Cel Animation, animators layer clear celluloid sheets starting from Keyframes (first and last frame of an action), generate intermediate frames via Tweening, and verify flow with a Pencil Test. Path Animation moves an object along a predetermined straight or curved path without altering its core shape.",
+            "Computer Animation automates tweening and adds Kinematics (study of jointed motion), Inverse Kinematics (linking objects with defined limits), and Morphing (blending one image into another). It spans three levels: Basic (wipes, dissolves, path logos), Intermediate (cel & special effects), and Advanced (3D films such as Toy Story and A Bug's Life)."
           ],
-          "demoCue": "Click 4:3 → 16:9 → 9:16 to compare framing shapes live. Then toggle '1080p Progressive' vs '1080i Interlaced' so students see the exact alternating odd/even scan-line artifact!",
-          "transition": "With 1920×1080 pixels changing 30 times every second, how huge is raw uncompressed video — and how do we shrink it for the Web?"
+          "demoCue": "Drag the Tweening slider slowly from 0% to 100% so students watch the orange shape stretch smoothly between Keyframe A and Keyframe B, then point to the Basic / Intermediate / Advanced cards.",
+          "transition": "Finally, on Slide 3.4, let's see the animation production workflow, file formats, and practical tips for successful Web animations before handing over to Chapter 6!"
         },
         "ar": {
-          "pace": "~3–4 دقائق",
+          "pace": "~2.5 دقيقة",
           "script": [
-            "يؤكد الفصل السادس أن الفيديو يفرض أعلى متطلبات الأداء والذاكرة والتخزين على الحاسوب. تقوم شريحة CCD داخل الكاميرا بتحويل الضوء المنعكس إلى إشارة إلكترونية تحمل 3 قنوات لونية ونبضات مزامنة (Sync).",
-            "كان الفيديو التناظري المركب (Composite Analog) يدمج السطوع واللون والمزامنة في موجة جهد واحدة، مما يسبب تداخل الألوان وضعف الوضوح وفقدان الجودة بالنسخ (Generation Loss) وألوان NTSC 'غير القانونية' التي لا تظهر بدقة على التلفزيون القديم. أما الفيديو الرقمي فيتجاوز ذلك عبر محولات ADC/DAC وبطاقات التقاط الفيديو (Video Capture Card).",
-            "ومن أساسيات العرض: المسح المتشابك (1080i) يرسم الخطوط الفردية ثم الزوجية على شوطين (ويحتاج فلتر De-interlacing عند استخراج صورة ثابتة)، بينما المسح التقدمي (1080p) يرسم الإطار كاملاً دفعة واحدة. ومعايير البث العالمية الدقيقة من الفصل السادس: NTSC (525 خطاً، 30 fps)، PAL (625 خطاً، 25 fps — أوروبا والشرق الأوسط)، و SECAM (625 خطاً، 50 Hz). ونسب الأبعاد: 4:3 و 16:9 و 9:16."
+            "يعرض الفصل الخامس ثلاث تقنيات رئيسية: Cel Animation (أوراق سليلويد شفافة تبدأ بـ Keyframes، ثم Tweening للإطارات البينية، ثم Pencil Test)، و Path Animation (حركة العنصر على مسار مستقيم أو منحنٍ محدد مسبقاً دون تغيير شكله الأساسي).",
+            "ويأتي الأنيميشن الحاسوبي ليُؤتمت الـ Tweening ويضيف Kinematics و Inverse Kinematics (ربط المفاصل بحدود) و Morphing (تحويل صورة لأخرى). وله ثلاثة مستويات: أساسي (انتقالات وشعارات)، متوسط (Cel ومؤثرات خاصة)، ومتقدم (3D مثل Toy Story و A Bug's Life)."
           ],
-          "demoCue": "انقر بين 4:3 و 16:9 و 9:16 لإظهار اختلاف الإطار، ثم بدّل بين 1080p و 1080i ليشاهد الطلاب خطوط المسح الفردية/الزوجية بوضوح!",
-          "transition": "مع تغير مليوني بكسل ثلاثين مرة كل ثانية، كم يستهلك الفيديو الخام غير المضغوط وكيف نضغطه للبث؟"
+          "demoCue": "اسحب شريط Tweening ببطء من 0% إلى 100% لإظهار توليد الإطارات البينية وتمدد الشكل بين Keyframe A و B، ثم أشر إلى بطاقات المستويات الثلاثة.",
+          "transition": "نختم الفصل الخامس في الشريحة 3.4 بمراحل الإنتاج وصيغ الملفات ونصائح النجاح قبل تسليم العرض للقسم الرابع (الفيديو)!"
         }
       },
       "3.4": {
         "en": {
-          "pace": "~3–4 min",
+          "pace": "~2–2.5 min (End of Part 3 — Handoff to Presenter 4)",
           "script": [
-            "Connect the math from Chapter 3 straight into Chapter 6! Remember one 1080p 24-bit frame is ~6 MB. Multiply by 30 frames/second and you hit ~180 MB/sec — or 10.8 GB for a single minute of raw video! Chapter 6 lists the three primary file-size factors: Frame Rate (dropping below 15 fps causes unacceptable jerkiness), Image Size (classic 320×240 / 640×480 up to 1920×1080p60), and Color Depth (below 256 colors looks poor).",
-            "Compression solves this via codecs (coder/decoder) paired with streaming memory buffers. Lossless compression preserves exact data (e.g., repeating text codes); Lossy removes imperceptible detail for huge ratios. Two lossy techniques work together: Spatial / Intra-frame compression (like JPEG — removes redundancy within one frame using pixel blocks) and Temporal / Inter-frame compression (like MPEG — saves only changes between keyframes: I, P, and B frames). Remember MPEG-4 is preferred for multimedia and MPEG-7 handles content description metadata.",
-            "Clarify Codec vs. Container: Codecs (H.264/AVC, H.265/HEVC, AV1) do the math; Containers (.mp4, .mov, .mkv — plus textbook formats AVI, QuickTime, DivX, WMV) wrap video, audio, and subtitles together. And if asked about classic CD-ROM optimization in Chapter 6: interleave audio and video tracks, place keyframes every 10–15 frames, keep window size small, and use codecs like Sorenson."
+            "Creating animation follows four logical actions: organize the steps, pick the right tool, build and tweak sequences, and post-process. Practically, Chapter 5 groups this into 2 steps — Planning (problem, storyboard, characters/objects) and Implementation (production, post-production, playback test & review, amendments, delivery) — illustrated on a grand scale by Pixar's Monsters, Inc. pipeline.",
+            "Remember the animation file formats: .dir/.dcr (Director), .fli/.flc (AnimatorPro), .max (3D Studio Max), .pics (SuperCard & Director), .fla/.swf (Flash), and GIF89a (multi-frame Web GIF built with GIFmation or ULead GIF Animator). Key success tips: use animation sparingly, rely on strong hardware/displays, and compress Web files! Classic tools: Flash, Kai's Spheroid Designer, Maya, and Lightwave."
           ],
-          "demoCue": "Slide Compression Strength from 1 (Raw: 10.8 GB/min, 1,440 Mbps!) to 3 (H.264 sweet spot: ~160 MB / 21.3 Mbps) and then all the way to 10 to show ugly macroblocking artifacts!",
-          "transition": "Now let's bring all 6 chapters and the 3 video production stages together on our final synthesis slide, 3.5!"
+          "demoCue": "Click 2–3 file format chips (especially .fla/.swf and GIF89a), then toggle Planning → Implementation → Tools & Tips before handing off to Presenter 4.",
+          "transition": "That completes Chapter 5 on Animation! Now Presenter 4 takes the stage with Part 4: Digital Video in Chapter 6!"
         },
         "ar": {
-          "pace": "~3–4 دقائق",
+          "pace": "~2–2.5 دقيقة (نهاية القسم 3 — التسليم للمتحدث الرابع)",
           "script": [
-            "لنربط معادلة الفصل الثالث مباشرة بالفصل السادس: إطار واحد 1080p 24-bit يستهلك ~6 MB، وبمعدل 30 إطاراً في الثانية يصل إلى 180 MB/ثانية أي 10.8 GB لدقيقة واحدة خام! ويحدد الفصل السادس 3 عوامل تتحكم في حجم الفيديو: معدل الإطارات (أقل من 15 fps يسبب تقطعاً مزعجاً)، أبعاد الصورة، وعمق الألوان (أقل من 256 لوناً يضعف الجودة).",
-            "يحل الضغط (Codecs) هذه المشكلة مع ذاكرة التخزين المؤقت للبث (Memory Buffer): ضغط Lossless يحتفظ بالبيانات مطابقة للأصل، بينما Lossy يحذف التفاصيل غير الملحوظة لتحقيق نسب ضغط عالية. ويعتمد Lossy على نوعين: الضغط المكاني (Spatial مثل JPEG داخل الإطار الواحد على شكل كتل بكسلات)، والضغط الزمني (Temporal مثل MPEG بتخزين الفروقات بين الإطارات المفتاحية I, P, B)، مع ذكر MPEG-4 كمعيار مفضل و MPEG-7 لوصف المحتوى.",
-            "وميّز بوضوح بين Codec (الخوارزمية: H.264، H.265، AV1) و Container (الحاوية التي تجمع الفيديو والصوت والترجمة: .mp4، .mov، .mkv، وبجانب الصيغ الكلاسيكية AVI، QuickTime، DivX، WMV). ولتحسين الفيديو لأقراص CD-ROM (الفصل 6): دمج مساري الصوت والفيديو (Interleaving)، إطار مفتاحي كل 10–15 إطاراً، نافذة صغيرة، واستخدام ترميز Sorenson."
+            "تتبع صناعة الأنيميشن أربع خطوات منطقية: تنظيم التنفيذ، اختيار الأداة المناسبة، بناء التسلسل وتعديله، والمعالجة اللاحقة. ويقسمها الفصل إلى مرحلتين: التخطيط (المشكلة، Storyboard، الشخصيات) والتنفيذ (الإنتاج، ما بعد الإنتاج، اختبار التشغيل والمراجعة، التعديلات، والتسليم)، ومثالها الأشهر خط إنتاج Monsters, Inc. في Pixar.",
+            "واحفظ صيغ الملفات الست: .dir/.dcr و .fli/.flc و .max و .pics و .fla/.swf و GIF89a (عدة صور في ملف GIF واحد للويب). وتذكّر نصائح النجاح: الاستخدام باعتدال، الأجهزة القوية، والضغط للويب — ومن الأدوات الكلاسيكية Flash و Spheroid Designer و Maya و Lightwave."
           ],
-          "demoCue": "حرّك شريط شدة الضغط من 1 (خام: 10.8 GB!) إلى 3–4 (توازن H.264 المثالي)، ثم إلى 10 لإظهار تشوهات المربعات (Macroblocking) بوضوح!",
-          "transition": "والآن نجمع الفصول الستة ومراحل إنتاج الفيديو الثلاث في الشريحة الختامية 3.5!"
+          "demoCue": "انقر على صيغتين أو ثلاث (خاصة .fla/.swf و GIF89a)، ثم بدّل بين التخطيط والتنفيذ والأدوات قبل تسليم المايك للمتحدث الرابع.",
+          "transition": "بهذا ننهي القسم الثالث (الفصل الخامس: الأنيميشن). والآن مع زميلي الرابع ليأخذنا في القسم الرابع مع الفصل السادس: الفيديو الرقمي!"
         }
       },
-      "3.5": {
+      "4.1": {
         "en": {
-          "pace": "~3–4 min (Final Slide & Q&A)",
+          "pace": "~2.5 min (Part 4: max 10 min)",
           "script": [
-            "To deliver a real business multimedia video, teams move through three stages from Chapter 6. First, Pre-Production: script, storyboard, shot list, and location/schedule planning. Second, Production: shoot on a steady platform (tripod/gimbal), use good even lighting (such as 3-point Key, Fill, and Back light), capture clean directional audio, avoid wide panoramic pans when targeting small web windows, and import at the highest possible resolution with the least compression!",
-            "Third, Post-Production uses Non-Linear Editing (NLE — disk-based timelines with drag-and-drop splices, replacing old Linear videotape-to-videotape editing). Here editors add Special Effects: Transitions (fades, wipes, dissolves), Superimposing / Chroma Key (blue screen or green screen background replacement), and filters (color balance, pan, tint, zoom, emboss, lens flares) before compressing to final MP4.",
-            "Take a moment to step back and connect the whole course: every finished deliverable unites Chapter 1's non-linear strategy, Chapter 2's readable UTF-8 text & links, Chapter 3's crisp Vector logos and RGB/3D graphics, Chapter 4's clean 44.1/48 kHz audio & MIDI cues, Chapter 5's eased keyframe motion, and Chapter 6's compressed 16:9 1080p video. Thank you — we are happy to take your questions!"
+            "Welcome to Part 4: Video (Chapter 6). Video places the highest performance demand on any computer, memory, and storage system. Inside a camera, a CCD (Charge-Coupled Device) converts reflected light into three color channels plus synchronization (sync) pulses.",
+            "Traditional Analog Composite Video packs brightness, color, and sync into one fluctuating voltage wave — leading to color blending, low clarity, generation loss, hard editing, and restricted NTSC colors where vivid RGB monitor tones turn 'illegal' on TV. Also note interlacing (odd lines then even lines — use a de-interlacing filter for still grabs) and fast-forwarding/rewinding new analog tapes for even tension.",
+            "Digital Video replaces analog at lower cost with no A/D loss. Through Video Digitizing, an analog VCR/camera connects to a Video Capture Card (ADC) inside the PC for editing; production needs a fast CPU, plenty of RAM, FireWire cables, and a big fast hard disk."
           ],
-          "demoCue": "Click through Ch 1 → Ch 2 → Ch 3 → Ch 4 → Ch 5 → Ch 6 in the Integration Matrix to give a crisp 30-second recap uniting all three presenters' sections before opening Q&A!",
-          "transition": "End of presentation — switch Presenter View to Blank Screen (press B) during open class Q&A if desired, or jump back to any slide using the part tabs."
+          "demoCue": "Walk across the Analog → Capture Card (ADC) → PC → Display pipeline, then toggle 4:3 / 16:9 / 9:16 and flip between 1080p Progressive vs. 1080i Interlaced to expose the alternating scan lines!",
+          "transition": "Once video is digitized into raw frames, how does compression keep those huge files playable and streamable?"
         },
         "ar": {
-          "pace": "~3–4 دقائق (الشريحة الختامية والأسئلة)",
+          "pace": "~2.5 دقيقة (القسم 4: بحد أقصى 10 دقائق)",
           "script": [
-            "لإنتاج فيديو أعمال احترافي، نمر بثلاث مراحل من الفصل السادس. أولاً ما قبل الإنتاج: السيناريو والقصة المصورة (Storyboard) وخطة التصوير. ثانياً الإنتاج: استخدام منصة تصوير ثابتة (Tripod)، إضاءة متوازنة (ثلاثية النقاط)، صوت نقي، وتجنب اللقطات البانورامية الواسعة وحركة الكاميرا السريعة عند العرض في نافذة صغيرة، مع إدخال اللقطات بأعلى دقة وأقل ضغط ممكن!",
-            "ثالثاً ما بعد الإنتاج عبر المونتاج غير الخطي (Non-Linear Editing على القرص الصلب، بدلاً من المونتاج الخطي القديم على أشرطة الفيديو). هنا تُضاف المؤثرات الخاصة: الانتقالات (Transitions مثل Fade و Wipe)، الدمج اللوني (Superimposing عبر Blue Screen / Green Screen)، والفلاتر (تعديل الألوان، التكبير، الضبابية، والإضاءة)، ثم التصدير بصيغة H.264/MP4.",
-            "وتذكروا التكامل الكامل للمادة: كل مشروع وسائط ناجح يجمع استراتيجية الفصل 1، نصوص وروابط الفصل 2، شعارات ورسومات الفصل 3، صوت وموسيقى الفصل 4، حركة الفصل 5، وضغط وفيديو الفصل 6. شكراً لحسن استماعكم — يسعدنا الإجابة عن أسئلتكم!"
+            "أهلاً بكم في القسم الرابع والأخير المخصّص للفصل السادس: الفيديو. يفرض الفيديو أعلى متطلبات الأداء والذاكرة والتخزين على الحاسوب. داخل الكاميرا، تحوّل شريحة CCD الضوء المنعكس إلى 3 قنوات لونية ونبضات مزامنة (Sync).",
+            "كان الفيديو التناظري المركب (Composite) يدمج السطوع واللون والمزامنة في موجة واحدة، مما سبب تداخل الألوان، ضعف الوضوح، فقدان الجودة بالنسخ، وألوان NTSC غير القانونية مقارنة بشاشات RGB. ويظهر أيضاً أثر المسح المتشابك (خطوط فردية ثم زوجية)، كما يُنصح بتقديم الشريط الجديد للنهاية وإعادته لضبط الشد.",
+            "أما الفيديو الرقمي فجودة ممتازة بتكلفة أقل بلا تدهور A/D. وتتم الرقمنة عبر وصل VCR/كاميرا ببطاقة التقاط الفيديو (ADC) ثم التعديل على الحاسوب، ما يتطلب معالجاً سريعاً وRAM كبيرة وكابل FireWire وقرصاً ضخماً وسريعاً."
           ],
-          "demoCue": "انقر على أزرار الفصول الستة بالترتيب (Ch 1 ← Ch 6) لتقديم ملخص بصري سريع مدته 30 ثانية يربط أقسام الطلاب الثلاثة قبل بدء الأسئلة!",
-          "transition": "نهاية العرض — يمكنك الضغط على حرف B لتفعيل الشاشة الهادئة أثناء النقاش أو القفز لأي شريحة للإجابة عن الأسئلة."
+          "demoCue": "اشرح مسار الرقمنة أعلى المختبر، ثم بدّل بين 4:3 و 16:9 و 9:16، وقلّب بين 1080p و 1080i لإظهار خطوط المسح المتشابكة!",
+          "transition": "بعد تحويل الفيديو إلى إطارات رقمية ضخمة، كيف نضغطها لتصبح قابلة للبث والتخزين على الحاسوب والويب؟"
+        }
+      },
+      "4.2": {
+        "en": {
+          "pace": "~2.5 min",
+          "script": [
+            "Digital video architecture pairs an encoding/playback format with a compatible player. Streaming relies on a memory buffer so playback begins before the entire file finishes downloading.",
+            "Compression codecs come in two types: Lossless (preserves exact pixels, e.g., assigning short codes to repeated data) and Lossy (discards subtle data for high compression ratios). Lossy codecs split into Spatial / Intra-frame (like JPEG — compresses pixel blocks inside a single frame) and Temporal / Inter-frame (like MPEG — stores only changes relative to keyframes; MPEG-4 is preferred for multimedia, MPEG-7 handles content description).",
+            "Mention the textbook brand formats: AVI (Microsoft), QuickTime, MPEG, Div-X, and WMV — and clarify the modern distinction between Codecs (H.264/HEVC/AV1) and Containers (.mp4/.mov/.mkv)."
+          ],
+          "demoCue": "Slide Compression Strength from 1 (Raw 1080p: 11.2 GB/min, 1,493 Mbps!) to 3 (H.264 sweet spot: ~160 MB / 21.3 Mbps), then to 10 to show obvious macroblocking.",
+          "transition": "Next in Slide 4.3, let's test the three exact factors behind raw video file size plus CD-ROM optimization and NTSC/PAL/SECAM!"
+        },
+        "ar": {
+          "pace": "~2.5 دقيقة",
+          "script": [
+            "تتكون معمارية الفيديو الرقمي من صيغة ترميز ومشغّل متوافق. ويعتمد البث التدريجي (Streaming) على ذاكرة تخزين مؤقت (Memory Buffer) لبدء التشغيل قبل اكتمال تحميل الملف.",
+            "تنقسم خوارزميات الضغط (Codecs) إلى Lossless (تحفظ البيانات مطابقة تماماً) و Lossy (تحذف تفاصيل غير محسوسة لنسب ضغط عالية). ويتضمن Lossy الضغط المكاني Spatial (مثل JPEG بكتل بكسلات داخل إطار واحد) والضغط الزمني Temporal (مثل MPEG بتخزين الفروقات عن الإطارات المفتاحية؛ و MPEG-4 مفضّل بينما MPEG-7 لوصف المحتوى).",
+            "اذكر صيغ الفصل السادس: AVI و QuickTime و MPEG و Div-X و WMV، وأوضح الفرق الحديث بين Codec (H.264/H.265/AV1) و Container (.mp4/.mov/.mkv)."
+          ],
+          "demoCue": "حرّك شريط الضغط من 1 (خام: 11.2 GB/دقيقة!) إلى 3 (توازن H.264) ثم إلى 10 لإظهار تشوهات المربعات (Macroblocking).",
+          "transition": "في الشريحة 4.3 سنجرب عملياً العوامل الثلاثة لحجم الفيديو الخام مع قواعد CD-ROM ومعايير البث العالمية!"
+        }
+      },
+      "4.3": {
+        "en": {
+          "pace": "~2.5 min",
+          "script": [
+            "Chapter 6 identifies three factors controlling digitized video file size: Frame Rate (30 fps standard, 15 fps acceptable, below 15 fps distracting jerkiness), Image Size (640×480 standard, 320×240 compact, HDTV up to 1920×1080p60), and Color Depth (below 256 colors looks poor). That's why shrinking image size and compressing are the primary ways to shrink files — not cutting below 15 fps or 256 colors!",
+            "For CD-ROM distribution: interleave audio and video tracks, place keyframes every 10–15 frames, keep the video window small, and use the Sorenson codec. Finally, compare Broadcast Standards: NTSC (525 lines, 30 fps — North America/Japan), PAL (625 lines, 25 fps — Europe/Middle East including Jordan), and SECAM (625 lines, 50 Hz — distinct color and broadcast system)."
+          ],
+          "demoCue": "Click 1920×1080 to show the huge raw rate, then click 10 fps or 4-bit (16 colors) so the live warning banner flashes red — illustrating Chapter 6's exact thresholds!",
+          "transition": "Now let's close Chapter 6 and the entire 6-chapter course on Slide 4.4: Shooting, Editing, Special Effects, and Course Integration!"
+        },
+        "ar": {
+          "pace": "~2.5 دقيقة",
+          "script": [
+            "يحدد الفصل السادس ثلاثة عوامل تتحكم في حجم الفيديو الخام: معدل الإطارات (30 fps قياسي، 15 مقبول، تحت 15 تقطع مزعج)، أبعاد الصورة (640×480، 320×240، و HDTV حتى 1920×1080p60)، وعمق الألوان (أقل من 256 لوناً يعطي صورة رديئة). لذلك نلجأ لتصغير الأبعاد والضغط أولاً.",
+            "ولتحسين الفيديو على CD-ROM: دمج مساري الصوت والفيديو (Interleaving)، إطار مفتاحي كل 10–15 إطاراً، نافذة صغيرة، واستخدام ترميز Sorenson. وقارن معايير البث: NTSC (525 خطاً، 30 fps)، PAL (625 خطاً، 25 fps — أوروبا والشرق الأوسط)، و SECAM (625 خطاً، 50 Hz — نظام ألوان وبث مختلف)."
+          ],
+          "demoCue": "انقر 1920×1080 لإظهار ضخامة الفيديو الخام، ثم انقر 10 fps أو 4-bit ليظهر التحذير الأحمر الذي يوضح عتبات الفصل السادس مباشرةً!",
+          "transition": "والآن نختتم الفصل السادس والمنهج كاملاً في الشريحة 4.4: التصوير والمونتاج والمؤثرات وتكامل الفصول الستة!"
+        }
+      },
+      "4.4": {
+        "en": {
+          "pace": "~2–2.5 min (Final Slide & Q&A)",
+          "script": [
+            "Close Chapter 6 with shooting and editing best practices: always import at the highest resolution and least compression possible (compress later), use a steady shooting platform and good even lighting, and avoid wide panoramic shots or rapid camera motion for small CD-ROM/Web windows.",
+            "Contrast Linear Editing (tape-to-tape, plays end-to-end) with Non-Linear Editing / NLE (disk-based digital editing with an on-screen timeline map). Highlight Special Effects: Transitions (fades, wipes, splatters, scrolling, stipple), Superimposing (Blue Screen and Green Screen chroma key), and keyframe-animated Filters (lens flares, emboss, tint, pan, twist, zoom).",
+            "Wrap up the 4-presenter deck by stepping through the 6-Chapter Integration Matrix — showing how Foundations, Text, Graphics, Audio, Animation, and Video unite in every real-world business multimedia project. Thank you and open the floor for questions!"
+          ],
+          "demoCue": "Click quickly through Ch 1 → Ch 6 in the Integration Matrix for a crisp 30-second recap uniting all four presenters before taking Q&A.",
+          "transition": "End of presentation — press B during Q&A for a clean blank screen, or jump back to any slide using P1–P4 above."
+        },
+        "ar": {
+          "pace": "~2–2.5 دقيقة (الشريحة الختامية والأسئلة)",
+          "script": [
+            "نختتم الفصل السادس بنصائح التصوير والمونتاج: استورد دائماً بأعلى دقة وأقل ضغط (ثم اضغط لاحقاً)، استخدم منصة تصوير ثابتة وإضاءة متوازنة، وتجنب اللقطات البانورامية الواسعة وحركة الكاميرا السريعة عند العرض في نوافذ صغيرة.",
+            "قارن بين المونتاج الخطي (Linear — شريط لشريط من البداية للنهاية) وغير الخطي (Non-Linear/NLE — على القرص الصلب بخريطة زمنية مرنة). ثم المؤثرات الخاصة: الانتقالات (Transitions)، الدمج اللوني Superimposing (Blue/Green Screen)، والفلاتر المتغيرة مع الزمن (Lens flare, Emboss, Tint, Pan, Twist, Zoom).",
+            "واختم بربط الأقسام الأربعة والفصول الستة عبر مصفوفة التكامل لإبراز كيف تجتمع كل عناصر الوسائط المتعددة في مشروع أعمال واحد متكامل. شكراً لحسن استماعكم — نرحب بأسئلتكم!"
+          ],
+          "demoCue": "انقر بسرعة على أزرار Ch 1 ← Ch 6 في مصفوفة التكامل لتقديم ملخص بصري سريع يجمع المتحدثين الأربعة قبل بدء الأسئلة!",
+          "transition": "نهاية العرض — يمكنك الضغط على حرف B لتفعيل الشاشة الهادئة أثناء الأسئلة أو الانتقال مباشرة لأي قسم من P1–P4."
         }
       }
     };
@@ -4087,8 +4494,20 @@
     // =========================================================================
     // DUAL-SCREEN SYNCHRONIZATION ENGINE (4 LAYERS: POSTMESSAGE + BC + LS + POLL)
     // =========================================================================
+    function getTotalDeckSlides() {
+      var total = 0;
+      for (var i = 0; i < presentationData.length; i++) {
+        total += presentationData[i].slides.length;
+      }
+      return total;
+    }
+
     function getGlobalIndex(p, s) {
-      return p * 5 + s;
+      var idx = 0;
+      for (var i = 0; i < p && i < presentationData.length; i++) {
+        idx += presentationData[i].slides.length;
+      }
+      return idx + s;
     }
 
     function getCurrentSlideKey() {
@@ -4303,7 +4722,7 @@
       applyLabControlsSnapshot(data.values);
     }
 
-    // Unified 4-channel explicit state/event sync for EVERY clickable control across ALL 15 slides
+    // Unified 4-channel explicit state/event sync for EVERY clickable control across ALL 18 slides
     var ACTION_SYNC_STORAGE_KEY = 'mm_biz_lab_actions_v2';
     var lastAppliedActionCursor = {};
 
@@ -4365,13 +4784,23 @@
         get: function() { return typeof window.getPrincipleState === 'function' ? window.getPrincipleState() : null; },
         apply: function(p) { if (typeof window.applyPrincipleState === 'function') window.applyPrincipleState(p); }
       },
+      animFmt: {
+        slideKey: '2:3', mode: 'state', msgType: 'ANIM_FMT_STATE',
+        get: function() { return typeof window.getAnimFmtState === 'function' ? window.getAnimFmtState() : null; },
+        apply: function(p) { if (typeof window.applyAnimFmtState === 'function') window.applyAnimFmtState(p); }
+      },
       vidLab: {
-        slideKey: '2:2', mode: 'state', msgType: 'VID_LAB_STATE',
+        slideKey: '3:0', mode: 'state', msgType: 'VID_LAB_STATE',
         get: function() { return typeof window.getVidLabState === 'function' ? window.getVidLabState() : null; },
         apply: function(p) { if (typeof window.applyVidLabState === 'function') window.applyVidLabState(p); }
       },
+      vidStd: {
+        slideKey: '3:2', mode: 'state', msgType: 'VID_STD_STATE',
+        get: function() { return typeof window.getVidStdState === 'function' ? window.getVidStdState() : null; },
+        apply: function(p) { if (typeof window.applyVidStdState === 'function') window.applyVidStdState(p); }
+      },
       syn: {
-        slideKey: '2:4', mode: 'state', msgType: 'SYN_STATE',
+        slideKey: '3:3', mode: 'state', msgType: 'SYN_STATE',
         get: function() { return typeof window.getSynState === 'function' ? window.getSynState() : null; },
         apply: function(p) { if (typeof window.applySynState === 'function') window.applySynState(p); }
       }
@@ -4721,8 +5150,9 @@
               applyBodyMode();
             }
             if (langChanged || slideChanged) {
-              if (typeof msg.part === 'number' && msg.part >= 0 && msg.part <= 2) currentPart = msg.part;
-              if (typeof msg.slide === 'number' && msg.slide >= 0 && msg.slide <= 4) currentSlide = msg.slide;
+              if (typeof msg.part === 'number' && msg.part >= 0 && msg.part < presentationData.length) currentPart = msg.part;
+              if (typeof msg.slide === 'number' && msg.slide >= 0 && msg.slide < presentationData[currentPart].slides.length) currentSlide = msg.slide;
+              else if (currentSlide >= presentationData[currentPart].slides.length) currentSlide = presentationData[currentPart].slides.length - 1;
               if (msg.lang === 'en' || msg.lang === 'ar') {
                 currentLang = msg.lang;
                 document.documentElement.lang = currentLang;
@@ -5306,7 +5736,7 @@
       }
     }
 
-    // Presenter Side Notes: Arabic-only real conversational explanations (4 points per slide, 60 total)
+    // Presenter Side Notes: Arabic-only real conversational explanations (4 points per slide, 72 total)
     var presenterBulletNotes = {
       "1.1": [
         {
@@ -5490,92 +5920,146 @@
       ],
       "3.1": [
         {
-          "title": "Persistence of Vision (ثبات الرؤية)",
-          "exp": "عندما تختفي صورة أمام عينيك لا يمحوها الدماغ فوراً، بل تحتفظ شبكية العين بأثرها لجزء صغير جداً من الثانية. هذه الخاصية البسيطة هي الأساس الفيزيائي الذي بنى عليه الإنسان صناعة الكرتون والسينما والفيديو. لأن الأثر يظل عالقاً للحظة، فعندما تأتي الصورة التالية بسرعة لا نلاحظ الفجوة المظلمة بينهما."
+          "title": "Definition of Animation (تعريف الأنيميشن)",
+          "exp": "الفصل الخامس يعرّف الأنيميشن بعبارة جميلة ومباشرة: «بث الحياة في الأشياء»، أي تحريك عنصر عبر الشاشة أو دخولاً إليها أو خروجاً منها. دوره الأساسي في أي مشروع هو الجانب البصري والجمالي الذي يجذب الانتباه ويجعل المحتوى أكثر حيوية من الشرائح الجامدة."
         },
         {
-          "title": "Phi Phenomenon (ظاهرة فاي)",
-          "exp": "إلى جانب ثبات الرؤية يقوم الدماغ نفسه بخدعة بصرية ذكية تسمى ظاهرة فاي: إذا عرضت عليه صوراً ثابتة متلاحقة تتغير فيها مواقع الأشياء قليلاً في كل صورة، فإنه يربط بينها تلقائياً ويقنعك بأنك ترى حركة حقيقية متصلة. فالفيديو والأنيميشن ليسا حركة فعلية داخل الشاشة، بل سلسلة سريعة من اللقطات الثابتة."
+          "title": "Persistence of Vision & Phi Phenomenon (الظاهرتان البصريتان)",
+          "exp": "الحركة التي نراها على الشاشة هي خدعة مزدوجة: ظاهرة بيولوجية هي «ثبات الرؤية» حيث تحتفظ الشبكية بالصورة لجزء من الثانية، وظاهرة نفسية هي «ظاهرة فاي» حيث يربط الدماغ الصور الثابتة المتتابعة بسرعة ويحولها في ذهنك إلى حركة متصلة سلسة."
         },
         {
-          "title": "Frame Rate Standards — FPS (معايير معدل الإطارات)",
-          "exp": "يقيس FPS عدد الصور الثابتة التي تُعرض في كل ثانية: 12 إطاراً تكفي أحياناً للرسوم اليدوية البسيطة لكنها قد تبدو متقطعة قليلاً، بينما يعتمد معيار السينما الكلاسيكي 24 FPS لمنح إحساس بصري مألوف. أما التلفزيون فيستخدم 25 أو 30 FPS، وتفضل واجهات المستخدم والألعاب 60 FPS لأنها تعطي سلاسة عالية واستجابة فورية للمس أو الحركة."
+          "title": "Four Core Uses (الاستخدامات الأربعة للأنيميشن)",
+          "exp": "لا يقتصر الأنيميشن على أفلام الكرتون؛ بل يحدد الفصل أربعة أغراض عملية: الأغراض الفنية، وسرد القصص، وعرض البيانات (مثل التصور العلمي للمعادلات والطقس)، والأغراض التعليمية والتدريبية لتبسيط الخطوات الصعبة."
         },
         {
-          "title": "FPS Trade-Off (الموازنة بين السلاسة والحجم)",
-          "exp": "رفع معدل الإطارات يجعل الحركة أنعم وأجمل بالتأكيد، لكنه يفرض ثمناً تقنياً مباشراً. فإذا ضاعفت عدد الإطارات من 30 إلى 60 فأنت تضاعف كمية البيانات التي يجب على المعالج رسمها وعلى الشبكة تحميلها في كل ثانية. لذا نختار دائماً أقل معدل إطارات يعطي السلاسة المطلوبة لنوع المحتوى الذي نقدمه."
+          "title": "Animation Space & FPS (فضاء الحركة ومعدل الإطارات)",
+          "exp": "يمكن تنفيذ الحركة في فضاء 2-D البسيط والمسطح، أو 2-1/2D الذي يصنع وهماً بالعمق عبر الظلال والإضاءة والمنظور رغم أنه ثنائي الأبعاد فعلياً، أو 3-D الواقعي والمعقد. ومعدل الإطارات (FPS) يحكم السلاسة مقابل حجم الملف: 12 للرسوم التقليدية، 24 للسينما، 30 للتلفزيون، و 60 للواجهات السلسة."
         }
       ],
       "3.2": [
         {
-          "title": "2D Animation — Cel & Path (التحريك ثنائي الأبعاد)",
-          "exp": "في التحريك التقليدي بطريقة Cel تُرسم الشخصيات المتحركة على طبقات شفافة توضع فوق خلفية ثابتة حتى لا نضطر لإعادة رسم الخلفية في كل إطار، كما في أفلام الكرتون الكلاسيكية. أما التحريك بالمسار (Path) فهو أسهل وأكثر استخداماً في الأعمال، حيث نحدد مساراً متجهاً منحنياً أو مستقيماً ليتحرك العنصر مثل شعار أو أيقونة فوقه بسلاسة تامة."
+          "title": "Timing, Ease In/Out & Arcs (التوقيت والتسارع والأقواس)",
+          "exp": "هذه المبادئ الثلاثة تتحكم في إيقاع الحركة وانسيابيتها: التوقيت (1) يعني أن رسومات أكثر تعطي حركة أبطأ وأنعم، وأقل تعطي حركة أسرع وأكثر حدّة. والتسارع والتباطؤ (8) يضيف رسومات أكثر قرب البداية والنهاية لتنعيم الحركة، بينما تجعل الأقواس (9) حركة الكائنات الحية منحنية وطبيعية بدلاً من أن تبدو ميكانيكية."
         },
         {
-          "title": "3D Animation & Kinematics (التحريك ثلاثي الأبعاد والـ Kinematics)",
-          "exp": "عندما نحرّك شخصية ثلاثية الأبعاد لا نحرّك كل نقطة في جلدها يدوياً، بل نركّب بداخلها هيكلاً عظمياً رقمياً يشبه الدمية المفصلية. وعبر تقنيات Kinematics نربط المفاصل بقيود طبيعية حتى إذا سحبت اليد مثلاً انثنى المرفق والكتف بواقعية تلقائية دون التواء غير منطقي، ما يوفر ساعات طويلة من العمل ويعطي حركة مقنعة."
+          "title": "Physics & Weight (الفيزياء والوزن: 3، 10، 11)",
+          "exp": "الاستمرارية وتداخل الحركة (3) تظهر حين يتوقف الجسم فتكمل الأجزاء المرنة كالشعر والملابس حركتها للحظة. والاستباق (10) هو حركة تحضيرية عكسية قبل القفز أو الجري لتهيئة المشاهد. أما الضغط والتمدد (11) فيمنح الكائن إحساساً حقيقياً بالكتلة والمرونة أثناء الحركة وتعبيرات الوجه."
         },
         {
-          "title": "Keyframing, Tweening & Morphing (الإطارات المفتاحية والبينية والتحوّل)",
-          "exp": "في Keyframing يكتفي المصمم برسم اللحظات المهمة فقط مثل بداية القفزة ونهايتها، ثم يتولى البرنامج توليد عشرات الإطارات البينية تلقائياً بينهما وهي عملية تسمى Tweening لتوفير وقت هائل. أما Morphing فتقنية مدهشة تحوّل شكلاً أو وجهاً تدريجياً إلى شكل آخر مختلف بسلاسة مثل تحوّل شعار قديم إلى شعار جديد في إعلان."
+          "title": "Clarity & Workflow (الوضوح وطريقة العمل: 2، 4، 5)",
+          "exp": "الحركة الثانوية (2) تضيف تفاصيل مساندة تغني الحركة الرئيسية. وفي الرسم هناك طريقتان (4): المتتابعة (Straight Ahead) وتعطي عفوية، والمخططة (Pose-to-Pose) وتضبط الأحجام والتناسب بدقة. أما Staging (5) فيضمن أن زاوية الكاميرا ووضعية الشخصية توصل الفكرة والمزاج فوراً."
         },
         {
-          "title": "Disney's 12 Principles (مبادئ ديزني الـ 12)",
-          "exp": "الفرق بين حركة جامدة تشبه الآلة وحركة حيوية يصدقها المشاهد يكمن في مبادئ ديزني الـ 12. فالضغط والتمدد يمنحان الكرة إحساساً بالوزن والمرونة، والاستباق يهيئ عين المشاهد قبل القفزة بحركة عكسية قصيرة. ومع إضافة التسارع والتباطؤ الطبيعيين والحركة على أقواس منحنية، تصبح حتى أبسط عناصر الواجهة أو العروض مريحة وطبيعية للعين."
+          "title": "Character Craft (بناء الشخصية: 6، 7، 12)",
+          "exp": "الجاذبية (6) هي كاريزما الشخصية بتصميم واضح وسهل القراءة — ليست محصورة باللطف، بل تنطبق على البطل والشرير والكوميدي. والرسم الصلب (7) يطبق قواعد الكتلة والوزن والعمق ثلاثي الأبعاد. وأخيراً المبالغة (12) ليست تشويهاً مفرطاً، بل تعزيز مدروس يشبه الكاريكاتير يوضح التعبير والحركة."
         }
       ],
       "3.3": [
         {
-          "title": "Aspect Ratios (نسب أبعاد الشاشة)",
-          "exp": "نسبة الأبعاد هي العلاقة بين عرض الفيديو وارتفاعه، واختيارها الصحيح يمنع ظهور أشرطة سوداء أو قصّ أجزاء مهمة من الصورة. نسبة 4:3 هي الشكل المربع القديم للتلفزيونات التقليدية، بينما أصبحت 16:9 المعيار العريض للشاشات والكمبيوتر ويوتيوب والعروض. أما اليوم فانتشرت نسبة 9:16 العمودية خصيصاً لتملأ شاشة الهاتف بالكامل في المقاطع القصيرة."
+          "title": "Cel Animation (التحريك بالطبقات الشفافة)",
+          "exp": "يعتمد Cel Animation على رسم تغييرات تدريجية فوق أوراق سليلويد شفافة توضع فوق خلفية ثابتة لتوفير الجهد. يبدأ العمل بتحديد الإطارات المفتاحية (Keyframes) لأول وآخر لحظة في الحركة، ثم رسم الإطارات البينية (Tweening)، وبعدها يُجرى اختبار القلم (Pencil Test) للتأكد من انسيابية الحركة قبل التلوين."
         },
         {
-          "title": "Interlaced vs. Progressive Scan (المسح المتشابك مقابل التقدمي)",
-          "exp": "الشاشة ترسم الإطار على شكل خطوط أفقية متتالية: في المسح المتشابك (مثل 1080i) ترسم الخطوط الفردية أولاً ثم الزوجية بالتناوب لتخفيف حمل البث القديم، لكن ذلك قد يسبب تموجاً خفيفاً مع الحركة السريعة. أما المسح التقدمي (مثل 1080p) فيرسم كل الخطوط دفعة واحدة بالترتيب في كل إطار، فيعطينا صورة أكثر حدّة ووضوحاً على الشاشات الحديثة."
+          "title": "Path Animation (التحريك بالمسار)",
+          "exp": "بدلاً من إعادة رسم العنصر في كل إطار، يحرّك Path Animation العنصر نفسه على مسار محدد مسبقاً قد يكون خطاً مستقيماً أو منحنيات متعددة. شكل العنصر الأساسي لا يتغير عادةً، وإن كان يمكن تكبيره أو تصغيره أو إعادة تشكيله أثناء الانتقال — وهي مثالية لتحريك الشعارات والنصوص."
         },
         {
-          "title": "Global Broadcast Standards (معايير البث العالمية)",
-          "exp": "تختلف شبكات التلفزيون حول العالم تاريخياً بسبب تردد الكهرباء في كل منطقة، فظهر NTSC في أمريكا واليابان بسرعة تقارب 30 إطاراً بالثانية. أما أوروبا ومعظم الشرق الأوسط فتستخدم معيار PAL بسرعة 25 إطاراً بالثانية، بينما ظهر SECAM في فرنسا وشرق أوروبا بنفس سرعة 25 إطاراً. معرفة هذه الفروقات تمنع وميض الإضاءة عند التصوير أو مشكلة عدم التوافق عند التصدير."
+          "title": "Computer Animation Core (Kinematics و Morphing)",
+          "exp": "التحريك الحاسوبي يشبه فكرة Cel لكن البرنامج يولّد معظم الإطارات تلقائياً مما يختصر وقتاً هائلاً. ويضم تقنيات متقدمة منها Kinematics لدراسة حركة الأجسام ذات المفاصل، و Inverse Kinematics لربط العناصر وتحديد حدود حركتها الطبيعية، و Morphing لتحويل صورة ثابتة أو متحركة تدريجياً إلى صورة أخرى."
         },
         {
-          "title": "Standard Resolutions (الدقات القياسية)",
-          "exp": "تصف الدقة عدد البكسلات داخل كل إطار فيديو: دقة 720p HD (1280×720) مناسبة للمشاهد البسيطة والإنترنت الضعيف، بينما تعد 1080p Full HD (1920×1080) الخيار المتوازن والأكثر انتشاراً لعروض الأعمال. أما 4K UHD (3840×2160) فتضاعف العرض والارتفاع معاً فتصبح أربعة أضعاف عدد بكسلات Full HD، مما يمنح تفاصيل مبهرة لكنه يضاعف حجم الملف."
+          "title": "3 Levels of Computer Animation (المستويات الثلاثة)",
+          "exp": "يصنف الفصل الخامس الأنيميشن الحاسوبي إلى ثلاثة مستويات: الأساسي (Basic) مثل انتقالات Wipes و Dissolves وتحريك النصوص والشعارات؛ المتوسط (Intermediate) مثل Cel ومؤثرات الألوان والتشويه؛ والمتقدم (Advanced) وهو التحريك ثلاثي الأبعاد المعقد كما في أفلام Toy Story و A Bug's Life."
         }
       ],
       "3.4": [
         {
-          "title": "Raw Video Bandwidth (مشكلة الفيديو الخام)",
-          "exp": "اربط الحساب الذي تعلمناه في الصور مباشرة بالفيديو: إطار واحد بدقة 1080p غير مضغوط يأخذ قرابة 6 ميجابايت، فإذا عرضنا 30 إطاراً كل ثانية نصل إلى نحو 180 ميجابايت في الثانية الواحدة. معنى ذلك أن دقيقة فيديو خام فقط ستستهلك قرابة 10.8 جيجابايت، وهو حجم يستحيل بثه عبر الإنترنت العادي، ومن هنا يصبح الضغط أمراً لا مفر منه."
+          "title": "Planning & Implementation (خطوتا الإنتاج الرئيسيتان)",
+          "exp": "قبل البدء بأي برنامج ننظّم الخطوات ونختار الأداة المناسبة ثم نبني التسلسل ونعدّله وننهيه بالمعالجة اللاحقة. ويقسمها الفصل إلى خطوتين واضحتين: التخطيط (تحديد المشكلة، رسم Storyboard، واختيار الشخصيات والعناصر)، ثم التنفيذ (الإنتاج، ما بعد الإنتاج، اختبار التشغيل والمراجعة، التعديلات، وأخيراً التسليم)."
         },
         {
-          "title": "Spatial vs. Temporal Compression (الضغط المكاني مقابل الزمني)",
-          "exp": "يضغط الفيديو البيانات من زاويتين ذكيتين: الضغط المكاني (Spatial) يتعامل مع الإطار الواحد مثل صورة JPEG فيقلل تكرار الألوان داخل نفس المشهد. أما الضغط الزمني (Temporal) فيلاحظ أن معظم خلفية الفيديو لا تتغير من لحظة لأخرى، فيحفظ إطاراً كاملاً (I-frame) ثم يخزن الفروقات الصغيرة فقط للإطارات التالية (P و B frames)، وهذا ما يحقق تقليصاً هائلاً في الحجم."
+          "title": "Pixar Case Study (مثال Monsters, Inc. من Pixar)",
+          "exp": "يستشهد الفصل بخط إنتاج Pixar في فيلم Monsters, Inc. ليُظهر كيف تكبر نفس الفكرة على مستوى استوديو عالمي: من طرح القصة و Storyboard وتسجيل أصوات تجريبية (Scratch)، مروراً بنصوص الألوان والنمذجة والمفاصل الدقيقة (Avars)، ثم التحريك والإضاءة ومزرعة الحواسيب للرندر وحتى المونتاج النهائي."
         },
         {
-          "title": "Lossless vs. Lossy Compression (الضغط بدون فقدان مقابل بفقدان)",
-          "exp": "الضغط بدون فقدان (Lossless) يحافظ على كل معلومة أصلية بدقة تامة تماماً مثل ضغط ملف ZIP، لذلك يستخدمه المحررون داخل الاستوديو أثناء المونتاج وتصحيح الألوان. في المقابل يحذف الضغط بفقدان (Lossy) تفاصيل دقيقة لا تكاد العين تلاحظها ليقلص حجم الفيديو من 50 إلى 100 مرة، وهو ما يجعل تشغيل الفيديو بسلاسة على يوتيوب والهاتف ممكناً."
+          "title": "Animation File Formats (صيغ ملفات الأنيميشن الست)",
+          "exp": "يركز الفصل على ست صيغ يجب معرفتها: .dir/.dcr لبرنامج Director، و .fli/.flc لبرنامج AnimatorPro، و .max لبرنامج 3D Studio Max، و .pics لبرامج SuperCard و Director، و .fla/.swf لبرنامج Flash. وإضافة لذلك صيغة GIF89a المخصصة للويب التي تجمع عدة إطارات داخل ملف GIF واحد يعرضه المتصفح مباشرة."
         },
         {
-          "title": "Codecs vs. Containers (الفرق بين Codec و Container)",
-          "exp": "الخلط بينهما شائع جداً، لكن التشبيه بسيط: الـ Codec مثل H.264 أو H.265 أو AV1 هو الخوارزمية التي تضغط الفيديو وتفك ضغطه عند التشغيل. أما الـ Container مثل ملف .mp4 أو .mov أو .mkv فهي الصندوق أو الغلاف الذي يجمع مسار الفيديو المضغوط مع الصوت والترجمة والبيانات في ملف واحد منظم. لهذا قد يكون لديك ملفان كلاهما بصيغة MP4 لكن بداخلهما ترميز مختلف."
+          "title": "Success Tips & Tools (نصائح النجاح والأدوات الكلاسيكية)",
+          "exp": "أهم ثلاث نصائح في ختام الفصل: استخدم الأنيميشن بحذر واعتدال حتى يخدم الفكرة لا أن يشتت المشاهد، وتذكر أن الجودة العالية تتطلب شاشات وأجهزة ومعالجة قوية، ولا تنس ضغط الملفات قبل رفعها على الويب. ومن أبرز الأدوات المذكورة: Flash و Kai's Spheroid Designer و Maya و Lightwave."
         }
       ],
-      "3.5": [
+      "4.1": [
         {
-          "title": "1. Pre-Production (ما قبل الإنتاج)",
-          "exp": "هذه هي مرحلة التخطيط الكامل قبل تشغيل الكاميرا، والهدف منها منع ضياع الوقت والمال أثناء التصوير. نكتب فيها السيناريو (الحوار والأحداث) ونرسم مخططاً مبدئياً للقطات (Storyboard) لنعرف شكل كل مشهد مسبقاً، ثم نجهز قائمة مرتبة بزاوية كل لقطة (Shot List). بعدها نعاين موقع التصوير للتأكد من الإضاءة والصوت ونضع جدولاً للمعدات والفريق والمواعيد حتى ينجح التصوير من أول مرة."
+          "title": "Video Demand & CCD (عبء الأداء وشريحة CCD)",
+          "exp": "يؤكد الفصل السادس أن الفيديو هو العنصر الأثقل والأكثر تطلباً للمعالج والذاكرة والتخزين في الحاسوب. وتبدأ رحلته داخل الكاميرا عبر شريحة CCD التي تلتقط الضوء المنعكس من المشهد وتحوله إلى إشارة إلكترونية فيها ثلاث قنوات للألوان بالإضافة إلى نبضات المزامنة (Sync) لضبط عرض الإطارات."
         },
         {
-          "title": "2. Production (الإنتاج والتصوير)",
-          "exp": "هنا ننتقل إلى موقع التصوير لتنفيذ الخطة وتسجيل المادة الخام بجودة عالية يصعب تعويضها لاحقاً. نستخدم قاعدة الأثلاث في تأطير الكاميرا لوضع الموضوع الرئيسي في موضع جذاب ومريح للعين، ونضبط الإضاءة ثلاثية النقاط (الرئيسية والمساعدة والخلفية) لفصل الشخص عن الخلفية وإبراز العمق. والأهم ألا نهمل الصوت، فالمشاهد قد يتسامح مع صورة متوسطة لكنه يغلق الفيديو فوراً إذا كان الصوت مشوشاً."
+          "title": "Analog Composite Video (عيوب الفيديو التناظري المركب)",
+          "exp": "الفيديو التناظري يخزن كل إطار على شكل موجة جهد متذبذبة تجمع السطوع واللون والمزامنة معاً (Composite)، كما في التلفزيون التقليدي. هذا الدمج يسبب تداخل الألوان وضعف الوضوح وفقدان الجودة عند النسخ (Generation Loss) وصعوبة المونتاج، كما أن ألوان NTSC محدودة وقد تصبح بعض ألوان الحاسوب RGB «غير قانونية» عند عرضها على التلفزيون."
         },
         {
-          "title": "3. Post-Production (ما بعد الإنتاج)",
-          "exp": "بعد انتهاء التصوير ندخل مرحلة التجميع والإبداع داخل برامج المونتاج غير الخطي (NLE) التي تسمح لنا بترتيب اللقطات وحذف غير الضروري بحرية دون إتلاف الملفات الأصلية. نضيف هنا العناوين والرسوم المتحركة، ونوازن الألوان ونضبط مستوى الصوت والموسيقى الخلفية. وأخيراً نصدّر الفيديو بصيغة وترميز مناسب مثل H.264 داخل حاوية MP4 ليعمل بجودة عالية وحجم متوازن على مختلف المنصات."
+          "title": "Interlacing & Tape Care (المسح المتشابك والعناية بالأشرطة)",
+          "exp": "في التلفزيون التقليدي يمر شعاع الإلكترون مرتين لرسم الإطار الواحد: الخطوط الفردية أولاً ثم الزوجية، وهو ما يسمى المسح المتشابك (Interlacing). وعند التقاط صورة ثابتة منه نحتاج فلتر De-interlacing لتنظيف الخطوط. أما الأشرطة التناظرية الجديدة فيُفضّل تقديمها للنهاية وإعادتها لتوزيع الشد بالتساوي."
         },
         {
-          "title": "Full Course Synthesis (التكامل الشامل للفصول الستة)",
-          "exp": "في نهاية المقرر نرى كيف تتحد كل الفصول الستة معاً لصناعة عرض أعمال أو فيديو احترافي واحد متماسك. فالفصل الأول يرسم الخطة والتدفق التفاعلي، والنص الواضح ينقل الرسالة، والرسومات والشعارات تبني الهوية البصرية، والصوت يضفي الاحترافية والعاطفة. وعندما نضيف الحركة الواعية والفيديو المضغوط بذكاء نحصل على منتج نهائي يقنع الجمهور ويعمل بكفاءة على أي جهاز."
+          "title": "Digital Video & Digitizing (الفيديو الرقمي وعملية الرقمنة)",
+          "exp": "الفيديو الرقمي يقدم جودة ممتازة بتكلفة أقل ودون التدهور الناتج عن التحويل المستمر من تناظري إلى رقمي. وإذا أردنا استيراد لقطة من جهاز VCR أو تلفزيون، نوصّلها ببطاقة التقاط فيديو (ADC) داخل الحاسوب لتتحول لملف رقمي قابل للمونتاج — ولهذا يلزمنا معالج سريع وذاكرة RAM كبيرة وكابل FireWire وقرص تخزين ضخم وسريع."
+        }
+      ],
+      "4.2": [
+        {
+          "title": "Video Architecture & Streaming (المعمارية والبث التدريجي)",
+          "exp": "معمارية الفيديو الرقمي تعني وجود صيغة واضحة لترميز الملف وتشغيله بالإضافة إلى مشغّل (Player) يفهم هذه الصيغة ويعرضها. وفي البث عبر الشبكة يُستخدم Buffer في الذاكرة ليبدأ تشغيل الفيديو بعد ثوانٍ قليلة من التحميل بدلاً من انتظار نزول الملف كاملاً."
+        },
+        {
+          "title": "Lossless vs. Lossy (الضغط بدون فقدان مقابل بفقدان)",
+          "exp": "الضغط بدون فقدان (Lossless) يحفظ كل بيانات الصورة مطابقة تماماً للأصل — مثل ترميز الكلمات المتكررة برموز قصيرة — لكن نسبة تصغيره محدودة. أما الضغط بفقدان (Lossy) فيحذف تفاصيل دقيقة لا تلاحظها العين أثناء الحركة، مما يحقق نسب ضغط أكبر بكثير مناسبة للفيديو."
+        },
+        {
+          "title": "Spatial (JPEG) vs. Temporal (MPEG) (الضغط المكاني والزمني)",
+          "exp": "يضغط النوع المكاني (Spatial) مثل JPEG كل إطار بمفرده عبر إزالة التكرار اللوني وتجميع الخلفيات المتشابهة في كتل بكسلات. أما الزمني (Temporal) مثل MPEG فيستغل التشابه بين الإطارات المتتالية فيحفظ إطارات مفتاحية ثم يسجل الفروقات فقط — ويعطي نسب ضغط أعلى، مع بروز MPEG-4 للوسائط المتعددة و MPEG-7 لوصف المحتوى."
+        },
+        {
+          "title": "Formats & Codec vs. Container (الصيغ والترميز والحاويات)",
+          "exp": "يستعرض الفصل السادس صيغاً مشهورة مثل AVI من Microsoft و QuickTime و MPEG و Div-X و WMV. وفي الاستخدام الحديث مهم جداً أن نفرّق بين الـ Codec (مثل H.264 أو H.265 أو AV1) الذي يضغط ويفك الضغط، والحاوية Container (مثل .mp4 أو .mov أو .mkv) التي تجمع مسارات الفيديو والصوت والترجمة معاً."
+        }
+      ],
+      "4.3": [
+        {
+          "title": "3 File-Size Factors (العوامل الثلاثة لحجم الفيديو الخام)",
+          "exp": "يحدد الفصل السادس ثلاثة عوامل أساسية تحكم حجم الفيديو الرقمي: معدل الإطارات (30 fps للتلفزيون والسينما، و 15 fps مقبول كحد أدنى، وأقل من ذلك يظهر تقطع مزعج)، وأبعاد الصورة (مثل 640×480 القياسية أو 320×240 لتوفير المساحة أو HDTV حتى 1920×1080p60)، وعمق الألوان (أقل من 256 لوناً يعطي صورة رديئة)."
+        },
+        {
+          "title": "Smart Size-Reduction Rule (قاعدة تقليص الحجم الذكية)",
+          "exp": "بما أن خفض معدل الإطارات تحت 15 fps يجعل الحركة متقطعة ومزعجة وخفض الألوان تحت 256 لوناً يفسد وضوح الصورة، فإن الطريقة الأساسية والصحيحة لتقليص حجم الفيديو هي تصغير أبعاد الصورة وتطبيق الضغط الفعّال (Compression) بدلاً من التضحية بسلاسة الحركة أو نقاء الألوان."
+        },
+        {
+          "title": "Optimizing Video for CD-ROM (تحسين الفيديو لأقراص CD-ROM)",
+          "exp": "لضمان تشغيل سلس للفيديو من أقراص CD-ROM يوصي الفصل بأربع قواعد عملية: دمج مساري الصوت والفيديو معاً (Interleaving) لمنع تأخر أحدهما، ووضع إطار مفتاحي (Keyframe) كل 10 إلى 15 إطاراً، وإبقاء نافذة الفيديو صغيرة الحجم، واستخدام ترميز Sorenson المُحسّن لهذا الغرض."
+        },
+        {
+          "title": "Broadcast Standards (معايير البث: NTSC و PAL و SECAM)",
+          "exp": "يفرق الفصل بين ثلاثة معايير بث تلفزيوني عالمية: NTSC بدقة 525 خط مسح أفقي وسرعة 30 إطاراً بالثانية، و PAL بدقة 625 خطاً وسرعة 25 إطاراً بالثانية (وهو المعتمد في أوروبا والشرق الأوسط)، و SECAM بدقة 625 خطاً ونظام 50 هرتز لكنه يختلف عنهما جذرياً في تقنية الألوان وطريقة البث."
+        }
+      ],
+      "4.4": [
+        {
+          "title": "Shooting Best Practices (أفضل ممارسات التصوير والإدخال)",
+          "exp": "القاعدة الذهبية في الفصل السادس هي استيراد الفيديو والصوت بأعلى دقة وأقل قدر من الضغط، ثم تقليل الدقة والضغط لاحقاً حسب منصة التسليم. كما يجب استخدام منصة ثابتة وإضاءة متوازنة وجيدة، وتجنب اللقطات البانورامية الواسعة وحركة الكاميرا الكثيرة عند التصوير لنوافذ صغيرة على CD-ROM أو الويب."
+        },
+        {
+          "title": "Linear vs. Non-Linear Editing (المونتاج الخطي مقابل غير الخطي)",
+          "exp": "المونتاج الخطي (Linear) يعرض ويدمج اللقطات بالتسلسل من البداية إلى النهاية كما في أشرطة الفيديو القديمة للوصول لشريط رئيسي واحد. أما غير الخطي (Non-Linear / NLE) فيتعامل مع الفيديو الرقمي على القرص الصلب ويوفر خريطة مرئية على الشاشة لترتيب القص واللقطات والمؤثرات والانتقالات ومسارات الصوت بحرية كاملة."
+        },
+        {
+          "title": "Special Effects (المؤثرات الخاصة: انتقالات ودمج وفلاتر)",
+          "exp": "تتيح برامج المونتاج ثلاث فئات من المؤثرات الخاصة: الانتقالات (Transitions) مثل Fade و Wipe و Splatters و Scrolling و Stipple بالسحب والإفلات بين مقطعين؛ والدمج اللوني (Superimposing) باستخدام الشاشة الزرقاء أو الخضراء (Blue/Green Screen) لإزالة الخلفية رقمياً؛ والفلاتر مثل Lens flare و Emboss و Tint و Pan و Twist و Zoom التي يمكن تغييرها زمنياً."
+        },
+        {
+          "title": "6-Chapter Integration (التكامل الشامل للفصول الستة)",
+          "exp": "في ختام العرض نربط جهود المتحدثين الأربعة معاً: الفصل الأول وضع الاستراتيجية والتخطيط، والثاني قدم النصوص الواضحة والتفاعل، والثالث زوّد المشروع بالرسومات والشعارات، والرابع أضاف الصوت النقي والمؤثرات و MIDI، والخامس بثّ الحياة بالأنيميشن، والسادس جمع الكل في فيديو رقمي مضغوط ومُمنتَج باحتراف."
         }
       ]
     };
@@ -5653,9 +6137,10 @@
       }
 
       if (nextP >= presentationData.length) {
+        var totalDeckEnd = getTotalDeckSlides();
         badge.className = 'next-badge';
         badge.textContent = t.endDeckTitle;
-        meta.textContent = '15 / 15';
+        meta.textContent = totalDeckEnd + ' / ' + totalDeckEnd;
         body.textContent = t.endDeckDesc;
       } else {
         var nextSlideObj = presentationData[nextP].slides[nextS];
@@ -5686,7 +6171,8 @@
       var slide = slideObj[currentLang];
       var totalSlides = part.slides.length;
       var gIdx = getGlobalIndex(currentPart, currentSlide);
-      var pct = ((gIdx + 1) / 15 * 100).toFixed(2) + '%';
+      var totalDeck = getTotalDeckSlides();
+      var pct = ((gIdx + 1) / totalDeck * 100).toFixed(2) + '%';
 
       document.getElementById('brand-title').textContent = t.brandTitle;
 
@@ -5710,7 +6196,7 @@
       if (ppfill) ppfill.style.width = pct;
 
       var presCounter = document.getElementById('pres-global-counter');
-      if (presCounter) presCounter.textContent = (gIdx + 1) + ' / 15 • ' + slideObj.id;
+      if (presCounter) presCounter.textContent = (gIdx + 1) + ' / ' + totalDeck + ' • ' + slideObj.id;
 
       var dotsHtml = part.slides.map(function(s, idx) {
         return '<button type="button" class="dot-btn ' + (idx === currentSlide ? 'active' : '') + '" onclick="selectSlide(' + idx + ')">' + (idx + 1) + '</button>';
@@ -5803,7 +6289,9 @@
       }
     });
 
-    // Boot
+    // Boot (clamp URL slide index against actual part length)
+    if (currentPart < 0 || currentPart >= presentationData.length) currentPart = 0;
+    if (currentSlide < 0 || currentSlide >= presentationData[currentPart].slides.length) currentSlide = 0;
     document.documentElement.lang = currentLang;
     document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
     initActionSyncBaseline();
